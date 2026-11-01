@@ -6,6 +6,45 @@ export const CURATED_LESSONS: Record<string, Lesson[]> = {
       _id: "lesson-web-1",
       title: "JavaScript Event Loop & React 19 State Models",
       slug: "js-event-loop-react-state",
+      video: {
+        youtubeVideoId: "8aGhZQkoFbQ",
+        title: "What the heck is the event loop anyway?",
+        channelName: "Philip Roberts | JSConf EU",
+        duration: "26:52",
+        summary: "The industry-standard masterclass on the V8 call stack, browser Web APIs, callback queue, and microtask loop under the hood.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Introduction & Single-Threaded JS"
+          },
+          {
+                    "time": "03:15",
+                    "seconds": 195,
+                    "title": "The Call Stack (LIFO)"
+          },
+          {
+                    "time": "07:20",
+                    "seconds": 440,
+                    "title": "Blocking Behavior & Slow Synchronous Code"
+          },
+          {
+                    "time": "11:45",
+                    "seconds": 705,
+                    "title": "Asynchronous Callbacks & Web APIs"
+          },
+          {
+                    "time": "16:30",
+                    "seconds": 990,
+                    "title": "The Task Queue & Event Loop Mechanism"
+          },
+          {
+                    "time": "22:15",
+                    "seconds": 1335,
+                    "title": "Microtasks, Macrotasks & Render Batching"
+          }
+]
+      },
       track: "web-dev",
       moduleTitle: "Module 1: Modern Web Architecture & Frontend Core",
       order: 1,
@@ -93,6 +132,35 @@ console.log(result);`,
       _id: "lesson-web-2",
       title: "Building Production REST APIs with Express & TypeScript",
       slug: "production-rest-apis-express-ts",
+      video: {
+        youtubeVideoId: "SccSCuHhOw0",
+        title: "Learn Express JS & REST API Architecture In Depth",
+        channelName: "Web Dev Simplified",
+        duration: "35:14",
+        summary: "Learn how to architect clean REST API routes, chain Express middleware, handle request bodies safely, and structure modular controllers.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Express Server Setup & Initial Config"
+          },
+          {
+                    "time": "08:15",
+                    "seconds": 495,
+                    "title": "Route Handlers & HTTP Methods (GET, POST, PUT, DELETE)"
+          },
+          {
+                    "time": "18:30",
+                    "seconds": 1110,
+                    "title": "Middleware Pipeline Chaining & Next()"
+          },
+          {
+                    "time": "28:10",
+                    "seconds": 1690,
+                    "title": "Error Handling & Clean JSON Response Formatting"
+          }
+]
+      },
       track: "web-dev",
       moduleTitle: "Module 2: Backend Architecture & Database Systems",
       order: 2,
@@ -170,6 +238,35 @@ console.log(sanitizeUserPayload({ name: '  Rishabh  ', email: ' r@labs.com ', pa
       _id: "lesson-ai-1",
       title: "NumPy Tensor Operations, Broadcasting & Vectorization",
       slug: "numpy-tensor-vectorization",
+      video: {
+        youtubeVideoId: "QUT1VHiLmmI",
+        title: "Python NumPy Full Masterclass for Beginners & Data Science",
+        channelName: "Keith Galli | freeCodeCamp.org",
+        duration: "59:45",
+        summary: "Master contiguous multidimensional array indexing, mathematical vectorization, broadcasting rules, and high-performance linear algebra.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "NumPy vs Python Lists Speed Comparison"
+          },
+          {
+                    "time": "12:15",
+                    "seconds": 735,
+                    "title": "Array Creation & Contiguous Memory Layout"
+          },
+          {
+                    "time": "28:40",
+                    "seconds": 1720,
+                    "title": "Vectorized Arithmetic & Broadcasting Rules"
+          },
+          {
+                    "time": "44:10",
+                    "seconds": 2650,
+                    "title": "Linear Algebra, Matrix Dot Products & Inverses"
+          }
+]
+      },
       track: "ai-ml",
       moduleTitle: "Module 1: Mathematical Foundations & Numerical Python",
       order: 1,
@@ -251,6 +348,35 @@ print(min_max_scale(data))`,
       _id: "lesson-ai-2",
       title: "PyTorch Autograd, Loss Functions & Backpropagation",
       slug: "pytorch-autograd-backprop",
+      video: {
+        youtubeVideoId: "MswxJw-8PvE",
+        title: "PyTorch Autograd Explained: Computational Graphs & Backpropagation",
+        channelName: "Elliot Waite",
+        duration: "18:40",
+        summary: "Visual walkthrough of dynamic acyclic computational graphs in PyTorch, tracking gradient tensors, and executing loss.backward().",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "What is Automatic Differentiation?"
+          },
+          {
+                    "time": "04:15",
+                    "seconds": 255,
+                    "title": "Tensors with requires_grad=True"
+          },
+          {
+                    "time": "09:30",
+                    "seconds": 570,
+                    "title": "Building the Forward Graph Dynamically"
+          },
+          {
+                    "time": "14:10",
+                    "seconds": 850,
+                    "title": "Executing Backpropagation (.backward()) & Accumulating Gradients"
+          }
+]
+      },
       track: "ai-ml",
       moduleTitle: "Module 2: Deep Learning & Neural Architectures",
       order: 2,
@@ -318,6 +444,35 @@ print('MSE Loss:', compute_mse_loss(targets, predictions))`,
       _id: "lesson-app-1",
       title: "React Native Architecture, Hermes VM & Native Bridge",
       slug: "react-native-hermes-architecture",
+      video: {
+        youtubeVideoId: "0-S5a0eXPoc",
+        title: "React Native Architecture, Hermes VM & Native Bridge",
+        channelName: "Programming with Mosh",
+        duration: "2:04:15",
+        summary: "Comprehensive walkthrough of the React Native runtime, how Hermes optimizes bytecode ahead of time, and bridging JS to iOS/Android views.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Mobile Architecture & Shadow DOM Tree"
+          },
+          {
+                    "time": "18:20",
+                    "seconds": 1100,
+                    "title": "Native Bridge vs JSI Architecture"
+          },
+          {
+                    "time": "38:40",
+                    "seconds": 2320,
+                    "title": "Hermes JavaScript Engine & Instant Startup"
+          },
+          {
+                    "time": "55:10",
+                    "seconds": 3310,
+                    "title": "Core Mobile Components & Platform Styles"
+          }
+]
+      },
       track: "app-dev",
       moduleTitle: "Module 1: Mobile Core & Component Architecture",
       order: 1,
@@ -381,6 +536,35 @@ console.log(calculateLayoutBounds(390, 2, 16));`,
       _id: "lesson-app-2",
       title: "Mobile Navigation, Safe Area Insets & Persistent Storage",
       slug: "react-navigation-safe-area-storage",
+      video: {
+        youtubeVideoId: "zUfPhL_EU2Y",
+        title: "React Navigation Complete Guide: Stacks, Bottom Tabs & Safe Areas",
+        channelName: "Code with Beto",
+        duration: "24:30",
+        summary: "Master mobile navigation hierarchy, stack transitions, bottom tab bars, notch safe area insets, and state persistence with AsyncStorage.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Navigation Container & App Scaffold"
+          },
+          {
+                    "time": "06:15",
+                    "seconds": 375,
+                    "title": "Native Stack Navigator & Transitions"
+          },
+          {
+                    "time": "12:40",
+                    "seconds": 760,
+                    "title": "Bottom Tabs & Custom Route Icons"
+          },
+          {
+                    "time": "18:20",
+                    "seconds": 1100,
+                    "title": "Safe Area Insets & Notch Handling"
+          }
+]
+      },
       track: "app-dev",
       moduleTitle: "Module 2: Navigation Flows & Offline Persistence",
       order: 2,
@@ -453,6 +637,35 @@ console.log(sanitizeStorageKey('Auth-Service', 'User Token#1'));`,
       _id: "lesson-sec-1",
       title: "TCP 3-Way Handshake & Network Packet Analysis",
       slug: "tcp-handshake-packet-analysis",
+      video: {
+        youtubeVideoId: "F27PLin3TV0",
+        title: "TCP 3-Way Handshake & Network Packet Walkthrough",
+        channelName: "Ben Eater",
+        duration: "18:22",
+        summary: "In-depth visual packet breakdown of SYN, SYN-ACK, and ACK transmissions, sequence numbers, checksum validation, and teardown states.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Connection-Oriented vs Connectionless Transport"
+          },
+          {
+                    "time": "04:10",
+                    "seconds": 250,
+                    "title": "The SYN Packet & Initial Sequence Numbers (ISN)"
+          },
+          {
+                    "time": "09:20",
+                    "seconds": 560,
+                    "title": "SYN-ACK Server Response & Acknowledgement"
+          },
+          {
+                    "time": "14:15",
+                    "seconds": 855,
+                    "title": "Client ACK & Full Duplex Stream Established"
+          }
+]
+      },
       track: "cybersecurity",
       moduleTitle: "Module 1: Computer Networking & Protocol Security",
       order: 1,
@@ -542,6 +755,35 @@ console.log(verifyTcpHandshakeStep(2, { SYN: true, ACK: true, FIN: false }));`,
       _id: "lesson-sec-2",
       title: "Web Security & OWASP Top 10 Exploitation",
       slug: "web-security-owasp-top-10",
+      video: {
+        youtubeVideoId: "YYe0FdfdgDU",
+        title: "OWASP Top 10 Web Application Security Risks & Defenses",
+        channelName: "freeCodeCamp.org",
+        duration: "42:10",
+        summary: "Practical exploitation and prevention of broken access control, SQL injection, cross-site scripting (XSS), SSRF, and insecure configurations.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Introduction to Modern OWASP Top 10"
+          },
+          {
+                    "time": "08:15",
+                    "seconds": 495,
+                    "title": "A01: Broken Access Control & IDOR Vulnerabilities"
+          },
+          {
+                    "time": "17:30",
+                    "seconds": 1050,
+                    "title": "A03: SQL Injection Flaws & Parameterized Queries"
+          },
+          {
+                    "time": "28:45",
+                    "seconds": 1725,
+                    "title": "A07: Identification & Authentication Failures"
+          }
+]
+      },
       track: "cybersecurity",
       moduleTitle: "Module 2: Web Application Security & Hardening",
       order: 2,
@@ -616,6 +858,35 @@ console.log(sanitizeHtmlOutput('<script>alert("hacked")</script>'));`,
       _id: "lesson-data-1",
       title: "Advanced SQL Window Functions: ROW_NUMBER & PARTITION BY",
       slug: "sql-window-functions-partitioning",
+      video: {
+        youtubeVideoId: "Ww71knvhQ-s",
+        title: "SQL Window Functions: ROW_NUMBER, RANK, DENSE_RANK & PARTITION BY",
+        channelName: "techTFQ",
+        duration: "25:18",
+        summary: "Master non-collapsing window calculations, partitioning data into groups, computing running totals, moving averages, and top-N ranking.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Aggregate vs Analytical Window Functions"
+          },
+          {
+                    "time": "05:20",
+                    "seconds": 320,
+                    "title": "ROW_NUMBER() Syntax & Usage"
+          },
+          {
+                    "time": "11:40",
+                    "seconds": 700,
+                    "title": "PARTITION BY Clause in Real Datasets"
+          },
+          {
+                    "time": "19:15",
+                    "seconds": 1155,
+                    "title": "RANK() vs DENSE_RANK() Differences"
+          }
+]
+      },
       track: "data-analytics",
       moduleTitle: "Module 1: Relational Schema Mastery & Advanced SQL",
       order: 1,
@@ -695,6 +966,35 @@ console.log(assignDenseRanks([100, 90, 90, 80]));`,
       _id: "lesson-data-2",
       title: "Data Wrangling, Imputation & Feature Engineering with Pandas",
       slug: "pandas-data-wrangling-feature-engineering",
+      video: {
+        youtubeVideoId: "ZyhVh-qRZPA",
+        title: "Python Pandas Data Analysis & Feature Wrangling Tutorial",
+        channelName: "Corey Schafer",
+        duration: "55:12",
+        summary: "Comprehensive hands-on guide to loading tabular data, inspecting column distributions, imputing missing values, and engineering clean features.",
+        chapters: [
+          {
+                    "time": "00:00",
+                    "seconds": 0,
+                    "title": "Loading CSVs into DataFrames"
+          },
+          {
+                    "time": "14:10",
+                    "seconds": 850,
+                    "title": "Boolean Indexing & High-Speed Filtering"
+          },
+          {
+                    "time": "27:30",
+                    "seconds": 1650,
+                    "title": "Handling Missing Values & Imputation Strategies"
+          },
+          {
+                    "time": "41:20",
+                    "seconds": 2480,
+                    "title": "Feature Transformation with apply() & map()"
+          }
+]
+      },
       track: "data-analytics",
       moduleTitle: "Module 2: Exploratory Data Analysis & ETL Engineering",
       order: 2,

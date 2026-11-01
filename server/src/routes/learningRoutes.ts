@@ -41,6 +41,7 @@ router.get('/', async (req, res) => {
         order: l.order,
         track: l.track,
         overview: l.overview,
+        video: l.video,
       });
       return acc;
     }, {});

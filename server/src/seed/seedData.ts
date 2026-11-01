@@ -418,6 +418,13 @@ export const getCleanLessons = () => [
   {
     title: 'Python for Machine Learning: NumPy Vectorization',
     slug: 'numpy-vectorization',
+    video: {
+      youtubeVideoId: 'QUT1VHiLmmI',
+      title: 'Python NumPy Tutorial for Beginners',
+      channelName: 'Keith Galli | freeCodeCamp.org',
+      duration: '59:45',
+      summary: 'Learn array vectorization, broadcasting, and numerical computing in Python.'
+    },
     track: 'ai-ml',
     moduleTitle: 'Module 1: Foundations of Machine Learning & Linear Algebra',
     order: 1,
@@ -464,6 +471,13 @@ export const getCleanLessons = () => [
   {
     title: 'Data Cleaning & Exploratory Analysis with Pandas',
     slug: 'pandas-data-wrangling',
+    video: {
+      youtubeVideoId: 'ZyhVh-qRZPA',
+      title: 'Python Pandas Tutorial: Getting Started with Data Analysis',
+      channelName: 'Corey Schafer',
+      duration: '55:12',
+      summary: 'Master pandas dataframes, filtering, missing data imputation, and aggregation.'
+    },
     track: 'ai-ml',
     moduleTitle: 'Module 1: Foundations of Machine Learning & Linear Algebra',
     order: 2,
@@ -491,6 +505,13 @@ export const getCleanLessons = () => [
   {
     title: 'Linear Regression & Gradient Descent Optimization',
     slug: 'linear-regression-gradient-descent',
+    video: {
+      youtubeVideoId: 'sDv4f4s2SB8',
+      title: 'Gradient Descent, Step-by-Step',
+      channelName: 'StatQuest with Josh Starmer',
+      duration: '23:54',
+      summary: 'Visual step-by-step intuitive breakdown of cost functions and gradient descent.'
+    },
     track: 'ai-ml',
     moduleTitle: 'Module 2: Supervised Learning & Algorithms',
     order: 3,
@@ -518,6 +539,13 @@ export const getCleanLessons = () => [
   {
     title: 'Neural Network Architecture & Backpropagation',
     slug: 'neural-network-foundations',
+    video: {
+      youtubeVideoId: 'aircAruvnKk',
+      title: 'But what is a neural network? | Deep learning chapter 1',
+      channelName: '3Blue1Brown',
+      duration: '19:13',
+      summary: 'The iconic visual guide to artificial neurons, layers, activations, and weights.'
+    },
     track: 'ai-ml',
     moduleTitle: 'Module 3: Deep Learning & Neural Networks',
     order: 4,
@@ -547,6 +575,13 @@ export const getCleanLessons = () => [
   {
     title: 'Semantic HTML5 & Document Structure',
     slug: 'modern-html5-semantic-structure',
+    video: {
+      youtubeVideoId: 'kGW8Al_cga4',
+      title: 'HTML5 Semantics Tutorial',
+      channelName: 'Net Ninja',
+      duration: '14:20',
+      summary: 'Building accessible and SEO-friendly document structures using modern HTML5 tags.'
+    },
     track: 'web-dev',
     moduleTitle: 'Module 1: HTML5, CSS Architecture & Layout Systems',
     order: 1,
@@ -574,6 +609,13 @@ export const getCleanLessons = () => [
   {
     title: 'JavaScript Array Methods: map(), filter(), reduce()',
     slug: 'javascript-array-methods',
+    video: {
+      youtubeVideoId: 'R8rmfD9Y5-c',
+      title: '8 Must Know JavaScript Array Methods',
+      channelName: 'Web Dev Simplified',
+      duration: '20:41',
+      summary: 'Master map, filter, reduce, find, some, every in modern JavaScript.'
+    },
     track: 'web-dev',
     moduleTitle: 'Module 2: Modern JavaScript & Functional Programming',
     order: 2,
@@ -601,6 +643,13 @@ export const getCleanLessons = () => [
   {
     title: 'DOM Manipulation & Event Architecture',
     slug: 'dom-manipulation-events',
+    video: {
+      youtubeVideoId: 'y17RuWkWdn8',
+      title: 'Learn DOM Manipulation In 18 Minutes',
+      channelName: 'Web Dev Simplified',
+      duration: '23:14',
+      summary: 'Master DOM elements, event bubbling, and high-performance event delegation.'
+    },
     track: 'web-dev',
     moduleTitle: 'Module 2: Modern JavaScript & Functional Programming',
     order: 3,
@@ -629,6 +678,13 @@ export const getCleanLessons = () => [
   {
     title: 'SQL Joins, Aggregations & Group By Mastery',
     slug: 'sql-joins-subqueries',
+    video: {
+      youtubeVideoId: '2HVMiPPuPIM',
+      title: 'SQL Joins Tutorial for Beginners',
+      channelName: 'Joey Blue',
+      duration: '18:50',
+      summary: 'Clear visual diagrams for Inner, Left, Right, and Full Outer Joins.'
+    },
     track: 'data-analytics',
     moduleTitle: 'Module 1: Relational Databases & SQL Mastery',
     order: 1,
@@ -655,6 +711,13 @@ export const getCleanLessons = () => [
   {
     title: 'Exploratory Data Analysis & Statistical Outlier Detection',
     slug: 'exploratory-data-analysis',
+    video: {
+      youtubeVideoId: 'GPVsHOlRBBI',
+      title: 'Data Analysis with Python Course - Numpy, Pandas, EDA',
+      channelName: 'freeCodeCamp.org',
+      duration: '4:15:20',
+      summary: 'Full masterclass on exploratory data analysis, plotting distributions, and finding correlations.'
+    },
     track: 'data-analytics',
     moduleTitle: 'Module 2: Business Analytics & Dashboards',
     order: 2,
@@ -682,6 +745,13 @@ export const getCleanLessons = () => [
   {
     title: 'TCP/IP Architecture & Network Packet Fundamentals',
     slug: 'tcp-ip-network-protocols',
+    video: {
+      youtubeVideoId: 'F27PLin3TV0',
+      title: 'TCP 3-Way Handshake & Connection Walkthrough',
+      channelName: 'Ben Eater',
+      duration: '18:22',
+      summary: 'Bit-level analysis of TCP SYN, SYN-ACK, and ACK transmissions.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 1: Network Security & Traffic Analysis',
     order: 1,
@@ -867,6 +937,13 @@ net.ipv4.tcp_fin_timeout = 15
   {
     title: 'Packet Analysis with Wireshark & Raw Sockets',
     slug: 'packet-analysis-wireshark',
+    video: {
+      youtubeVideoId: 'lb1Dw0elw0Q',
+      title: 'Learn Wireshark in 10 minutes',
+      channelName: 'Vinsloev Academy',
+      duration: '10:45',
+      summary: 'Network packet capture and filter inspection techniques.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 1: Network Security & Traffic Analysis',
     order: 2,
@@ -903,6 +980,13 @@ net.ipv4.tcp_fin_timeout = 15
   {
     title: 'SQL Injection: Exploitation & Parameterized Defense',
     slug: 'sql-injection-defense',
+    video: {
+      youtubeVideoId: '_jKylhJtPmI',
+      title: 'Hacking Websites with SQL Injection',
+      channelName: 'Computerphile',
+      duration: '12:12',
+      summary: 'Understanding SQL injection mechanics and parameterized statement defenses.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 2: Application Security & OWASP Top 10',
     order: 3,
@@ -939,6 +1023,13 @@ net.ipv4.tcp_fin_timeout = 15
   {
     title: 'Cross-Site Scripting (XSS) & Content Security Policy',
     slug: 'cross-site-scripting-csp',
+    video: {
+      youtubeVideoId: 'EoaDgUgS6QA',
+      title: 'Cross-Site Scripting (XSS) Explained',
+      channelName: 'PwnFunction',
+      duration: '11:45',
+      summary: 'Visual demonstration of reflected, stored, and DOM-based XSS attacks and CSP headers.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 2: Application Security & OWASP Top 10',
     order: 4,
@@ -974,6 +1065,13 @@ net.ipv4.tcp_fin_timeout = 15
   {
     title: 'Applied Cryptography: TLS, AES-GCM & RSA Key Exchange',
     slug: 'cryptography-tls-rsa',
+    video: {
+      youtubeVideoId: '0TLDTodL7Lc',
+      title: 'Transport Layer Security (TLS) Explained',
+      channelName: 'Computerphile',
+      duration: '14:32',
+      summary: 'How asymmetric RSA and symmetric session keys protect internet communications.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 3: Cryptography & Infrastructure Defense',
     order: 5,
@@ -1009,6 +1107,13 @@ net.ipv4.tcp_fin_timeout = 15
   {
     title: 'Linux Hardening, SSH Security & Firewall Configuration',
     slug: 'linux-hardening-firewalls',
+    video: {
+      youtubeVideoId: 'KPIvbrHoT64',
+      title: 'How to Secure Your Linux Server through Firewall | UFW & iptables',
+      channelName: 'WsCube Cyber Security',
+      duration: '22:15',
+      summary: 'Configuring UFW rules, default drop policies, and SSH port hardening.'
+    },
     track: 'cybersecurity',
     moduleTitle: 'Module 3: Cryptography & Infrastructure Defense',
     order: 6,

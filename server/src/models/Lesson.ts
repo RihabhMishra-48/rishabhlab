@@ -15,6 +15,15 @@ export interface ILessonSandbox {
   expectedOutput: string;
 }
 
+export interface ILessonVideo {
+  youtubeVideoId: string;
+  title: string;
+  channelName: string;
+  duration: string;
+  summary?: string;
+  chapters?: Array<{ time: string; seconds: number; title: string }>;
+}
+
 export interface ILesson extends Document {
   title: string;
   slug: string;
@@ -33,6 +42,7 @@ export interface ILesson extends Document {
   }>;
   interactiveSandbox: ILessonSandbox;
   quiz: ILessonQuiz[];
+  video?: ILessonVideo;
   isCompletedBy: mongoose.Types.ObjectId[];
 }
 
@@ -70,6 +80,20 @@ const LessonSchema = new Schema<ILesson>(
         explanation: { type: String },
       },
     ],
+    video: {
+      youtubeVideoId: { type: String },
+      title: { type: String },
+      channelName: { type: String },
+      duration: { type: String },
+      summary: { type: String },
+      chapters: [
+        {
+          time: { type: String },
+          seconds: { type: Number },
+          title: { type: String },
+        },
+      ],
+    },
     isCompletedBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
   },
   { timestamps: true }

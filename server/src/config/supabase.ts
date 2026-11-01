@@ -1,5 +1,12 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import dotenv from 'dotenv';
+import WebSocket from 'ws';
+
+// Polyfill native WebSocket for Node.js 20 and below
+if (typeof globalThis.WebSocket === 'undefined') {
+  // @ts-ignore
+  globalThis.WebSocket = WebSocket;
+}
 
 dotenv.config();
 
@@ -21,6 +28,9 @@ if (isValidUrl(supabaseUrl) && supabaseKey && !supabaseKey.includes('your-supaba
       auth: {
         autoRefreshToken: false,
         persistSession: false,
+      },
+      realtime: {
+        transport: WebSocket as any,
       },
     });
     console.log('⚡ [Supabase] Connected to live Supabase project:', supabaseUrl);

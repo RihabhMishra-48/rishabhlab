@@ -14,7 +14,8 @@ import {
   X,
   Check,
   Sparkles,
-  Layers
+  Layers,
+  Film
 } from 'lucide-react';
 import {
   DisplayCodeIcon,
@@ -572,6 +573,12 @@ export const LearnCatalogPage: React.FC = () => {
                           <Clock className="w-3 h-3 text-blue-500" />
                           <span>{les.readTime || '20 min'}</span>
                         </span>
+                        {les.video && (
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/50 dark:border-red-800/50 flex items-center gap-1">
+                            <Film className="w-2.5 h-2.5" />
+                            <span>Video Lecture ({les.video.duration})</span>
+                          </span>
+                        )}
                         {les.interactiveSandbox && (
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/50">
                             Interactive Sandbox

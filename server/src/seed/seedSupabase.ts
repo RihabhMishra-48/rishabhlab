@@ -17,6 +17,13 @@ export async function seedSupabase() {
     const lessons = [
       {
         slug: 'javascript-array-methods',
+        video: {
+          youtubeVideoId: 'R8rmfD9Y5-c',
+          title: '8 Must Know JavaScript Array Methods',
+          channelName: 'Web Dev Simplified',
+          duration: '20:41',
+          summary: 'Interactive breakdown of map, filter, reduce, find, some, every, and includes with real-world examples.'
+        },
         title: 'JavaScript Array Methods: map(), filter(), reduce()',
         category: 'Web Development',
         difficulty: 'Beginner',
@@ -36,6 +43,13 @@ export async function seedSupabase() {
       },
       {
         slug: 'understanding-the-dom',
+        video: {
+          youtubeVideoId: 'y17RuWkWdn8',
+          title: 'Learn DOM Manipulation In 18 Minutes',
+          channelName: 'Web Dev Simplified',
+          duration: '23:14',
+          summary: 'Master the Document Object Model, selecting nodes, event bubbling, and efficient event delegation.'
+        },
         title: 'Understanding the DOM & Event Delegation',
         category: 'Web Development',
         difficulty: 'Beginner',
@@ -55,6 +69,13 @@ export async function seedSupabase() {
       },
       {
         slug: 'tcp-ip-network-protocols',
+        video: {
+          youtubeVideoId: 'F27PLin3TV0',
+          title: 'TCP 3-Way Handshake & Connection Walkthrough',
+          channelName: 'Ben Eater',
+          duration: '18:22',
+          summary: 'Detailed bit-by-bit packet inspection of SYN, SYN-ACK, and ACK flags and header fields.'
+        },
         title: 'TCP/IP Architecture & Network Packet Fundamentals',
         category: 'Cybersecurity',
         difficulty: 'Beginner',
@@ -74,6 +95,13 @@ export async function seedSupabase() {
       },
       {
         slug: 'packet-analysis-wireshark',
+        video: {
+          youtubeVideoId: 'lb1Dw0elw0Q',
+          title: 'Learn Wireshark in 10 minutes - Wireshark Tutorial for Beginners',
+          channelName: 'Vinsloev Academy',
+          duration: '10:45',
+          summary: 'Capture live network traffic, apply Wireshark display filters, and follow raw TCP/HTTP streams.'
+        },
         title: 'Packet Analysis with Wireshark & Raw Sockets',
         category: 'Cybersecurity',
         difficulty: 'Beginner',

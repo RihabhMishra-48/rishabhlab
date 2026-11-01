@@ -150,6 +150,21 @@ export interface CodingProblem {
   acceptanceRate: number;
 }
 
+export interface LessonVideoChapter {
+  time: string;
+  seconds: number;
+  title: string;
+}
+
+export interface LessonVideo {
+  youtubeVideoId: string;
+  title: string;
+  channelName: string;
+  duration: string;
+  summary?: string;
+  chapters?: LessonVideoChapter[];
+}
+
 export interface Lesson {
   _id: string;
   title: string;
@@ -180,6 +195,7 @@ export interface Lesson {
     correctIndex: number;
     explanation: string;
   }>;
+  video?: LessonVideo;
 }
 
 export interface Mentor {
