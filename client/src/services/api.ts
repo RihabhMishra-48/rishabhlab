@@ -48,11 +48,25 @@ function getFromCache<T>(key: string): T | null {
     return mem.data;
   }
 
+  // Invalidate stale lessons from memory that lack video
+  if (key.includes('/lessons/') && mem?.data) {
+    const d = mem.data as any;
+    if (d?.lesson && !d.lesson.video) {
+      memoryCache.delete(key);
+    }
+  }
+
   // Fallback to sessionStorage for page reloads
   try {
     const raw = sessionStorage.getItem(`rl_cache_${key}`);
     if (raw) {
       const entry: CacheEntry<T> = JSON.parse(raw);
+      const d = entry.data as any;
+      // Invalidate if lesson is missing video
+      if (key.includes('/lessons/') && d?.lesson && !d.lesson.video) {
+        sessionStorage.removeItem(`rl_cache_${key}`);
+        return null;
+      }
       if (now - entry.timestamp < entry.ttl) {
         memoryCache.set(key, entry);
         return entry.data;

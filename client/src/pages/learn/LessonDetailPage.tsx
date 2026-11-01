@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { api } from '../../services/api';
 import { Lesson } from '../../types';
-import { getCuratedLessonBySlug, getCuratedLessons } from '../../data/curatedLessons';
+import { getCuratedLessonBySlug, getCuratedLessons, getTopicVideo } from '../../data/curatedLessons';
 import {
   ArrowLeft,
   ArrowRight,
@@ -378,7 +378,11 @@ export const LessonDetailPage: React.FC = () => {
         const data = await api.getLessonBySlug(currentSlug);
         if (isCancelled) return;
         if (data?.lesson) {
-          setLesson(data.lesson);
+          const l = { ...data.lesson };
+          if (!l.video) {
+            l.video = getTopicVideo(currentSlug, l.title, l.track || track);
+          }
+          setLesson(l);
           setNextLesson(data.nextLesson || null);
           setPrevLesson(data.prevLesson || null);
           setModuleLessons(data.moduleLessons || []);
@@ -743,139 +747,151 @@ export const LessonDetailPage: React.FC = () => {
           </div>
 
           {/* Dual Learning Mode Switcher (Article, Video Lecture, Split View) */}
-          {lesson.video && (
-            <div className="flex flex-wrap items-center justify-between gap-3 p-2 rounded-2xl bg-card border border-border/50 shadow-xs">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('article')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
-                    viewMode === 'article'
-                      ? 'bg-primary text-primary-foreground shadow-xs font-bold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Interactive Notes</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('video')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
-                    viewMode === 'video'
-                      ? 'bg-red-600 text-white shadow-xs font-bold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  <Film className="w-3.5 h-3.5" />
-                  <span>Video Masterclass</span>
-                  <span className="text-[10px] font-mono opacity-80 bg-black/20 px-1.5 py-0.2 rounded-md">
-                    {lesson.video.duration}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('split')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
-                    viewMode === 'split'
-                      ? 'bg-purple-600 text-white shadow-xs font-bold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  <Columns className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Split Screen</span>
-                </button>
-              </div>
-
-              <div className="hidden sm:flex items-center gap-2 text-[11px] text-muted-foreground font-medium pr-2">
-                <Sparkles className="w-3 h-3 text-amber-500" />
-                <span>Curated from {lesson.video.channelName}</span>
-              </div>
-            </div>
-          )}
-
-          {/* Mode 1: Video Masterclass Dedicated View */}
-          {viewMode === 'video' && lesson.video && (
-            <div className="space-y-6">
-              <LessonVideoLecture
-                video={lesson.video}
-                lessonTitle={lesson.title}
-                trackSlug={track}
-                defaultExpanded={true}
-              />
-            </div>
-          )}
-
-          {/* Mode 2: Split View (Video on Top, Notes & Sandbox Below) */}
-          {viewMode === 'split' && lesson.video && (
-            <div className="space-y-6">
-              <LessonVideoLecture
-                video={lesson.video}
-                lessonTitle={lesson.title}
-                trackSlug={track}
-                defaultExpanded={true}
-              />
-            </div>
-          )}
-
-          {/* Mode 3: Interactive Notes View with Sleek Video Callout */}
-          {viewMode === 'article' && lesson.video && (
-            <div className="rounded-3xl bg-gradient-to-r from-red-600/10 via-card to-card border border-red-500/20 shadow-xs overflow-hidden transition-all">
-              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                    <Film className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                        Video Lecture Available
-                      </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-red-500" />
-                        {lesson.video.duration}
-                      </span>
-                    </div>
-                    <h4 className="text-xs sm:text-sm font-bold text-foreground mt-0.5">
-                      {lesson.video.title} ({lesson.video.channelName})
-                    </h4>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
+          {(() => {
+            const effectiveVideo = lesson.video || getTopicVideo(lesson.slug || targetSlug, lesson.title, lesson.track || track);
+            return effectiveVideo ? (
+              <div className="flex flex-wrap items-center justify-between gap-3 p-2 rounded-2xl bg-card border border-border/50 shadow-xs">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setInlineVideoExpanded(!inlineVideoExpanded)}
-                    className="px-3.5 py-2 rounded-xl bg-card border border-border/60 hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    onClick={() => setViewMode('article')}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+                      viewMode === 'article'
+                        ? 'bg-primary text-primary-foreground shadow-xs font-bold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                    }`}
                   >
-                    <PlaySquare className="w-3.5 h-3.5 text-red-500" />
-                    <span>{inlineVideoExpanded ? 'Collapse Video' : 'Watch Inline'}</span>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Interactive Notes</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setViewMode('video')}
-                    className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+                      viewMode === 'video'
+                        ? 'bg-red-600 text-white shadow-xs font-bold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                    }`}
                   >
                     <Film className="w-3.5 h-3.5" />
-                    <span>Focus Player</span>
+                    <span>Video Masterclass</span>
+                    <span className="text-[10px] font-mono opacity-80 bg-black/20 px-1.5 py-0.2 rounded-md">
+                      {effectiveVideo.duration}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('split')}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+                      viewMode === 'split'
+                        ? 'bg-purple-600 text-white shadow-xs font-bold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                    }`}
+                  >
+                    <Columns className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Split Screen</span>
                   </button>
                 </div>
-              </div>
 
-              {inlineVideoExpanded && (
-                <div className="p-4 sm:p-5 pt-0">
-                  <LessonVideoLecture
-                    video={lesson.video}
-                    lessonTitle={lesson.title}
-                    trackSlug={track}
-                    defaultExpanded={true}
-                  />
+                <div className="hidden sm:flex items-center gap-2 text-[11px] text-muted-foreground font-medium pr-2">
+                  <Sparkles className="w-3 h-3 text-amber-500" />
+                  <span>Curated from {effectiveVideo.channelName}</span>
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            ) : null;
+          })()}
+
+          {/* Mode 1: Video Masterclass Dedicated View */}
+          {(() => {
+            const effectiveVideo = lesson.video || getTopicVideo(lesson.slug || targetSlug, lesson.title, lesson.track || track);
+            return viewMode === 'video' && effectiveVideo ? (
+              <div className="space-y-6">
+                <LessonVideoLecture
+                  video={effectiveVideo}
+                  lessonTitle={lesson.title}
+                  trackSlug={track}
+                  defaultExpanded={true}
+                />
+              </div>
+            ) : null;
+          })()}
+
+          {/* Mode 2: Split View (Video on Top, Notes & Sandbox Below) */}
+          {(() => {
+            const effectiveVideo = lesson.video || getTopicVideo(lesson.slug || targetSlug, lesson.title, lesson.track || track);
+            return viewMode === 'split' && effectiveVideo ? (
+              <div className="space-y-6">
+                <LessonVideoLecture
+                  video={effectiveVideo}
+                  lessonTitle={lesson.title}
+                  trackSlug={track}
+                  defaultExpanded={true}
+                />
+              </div>
+            ) : null;
+          })()}
+
+          {/* Mode 3: Interactive Notes View with Sleek Video Callout */}
+          {(() => {
+            const effectiveVideo = lesson.video || getTopicVideo(lesson.slug || targetSlug, lesson.title, lesson.track || track);
+            return viewMode === 'article' && effectiveVideo ? (
+              <div className="rounded-3xl bg-gradient-to-r from-red-600/10 via-card to-card border border-red-500/20 shadow-xs overflow-hidden transition-all">
+                <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                      <Film className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                          Video Lecture Available
+                        </span>
+                        <span className="text-muted-foreground/40">•</span>
+                        <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-red-500" />
+                          {effectiveVideo.duration}
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-foreground mt-0.5">
+                        {effectiveVideo.title} ({effectiveVideo.channelName})
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setInlineVideoExpanded(!inlineVideoExpanded)}
+                      className="px-3.5 py-2 rounded-xl bg-card border border-border/60 hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <PlaySquare className="w-3.5 h-3.5 text-red-500" />
+                      <span>{inlineVideoExpanded ? 'Collapse Video' : 'Watch Inline'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('video')}
+                      className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                    >
+                      <Film className="w-3.5 h-3.5" />
+                      <span>Focus Player</span>
+                    </button>
+                  </div>
+                </div>
+
+                {inlineVideoExpanded && (
+                  <div className="p-4 sm:p-5 pt-0">
+                    <LessonVideoLecture
+                      video={effectiveVideo}
+                      lessonTitle={lesson.title}
+                      trackSlug={track}
+                      defaultExpanded={true}
+                    />
+                  </div>
+                )}
+              </div>
+            ) : null;
+          })()}
 
           {/* Key Takeaways */}
           {lesson.keyTakeaways && lesson.keyTakeaways.length > 0 && (

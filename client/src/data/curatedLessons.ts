@@ -1,4 +1,4 @@
-import { Lesson } from "../types";
+import { Lesson, LessonVideo } from "../types";
 
 export const CURATED_LESSONS: Record<string, Lesson[]> = {
   "web-dev": [
@@ -1071,6 +1071,373 @@ print(filterOutliersIqr(sample))`,
   ]
 };
 
+
+export const TOPIC_VIDEOS: Record<string, LessonVideo> = {
+  // Web Development
+  "js-event-loop-react-state": {
+    youtubeVideoId: "8aGhZQkoFbQ",
+    title: "What the heck is the event loop anyway?",
+    channelName: "Philip Roberts | JSConf EU",
+    duration: "26:52",
+    summary: "The industry-standard masterclass on the V8 call stack, browser Web APIs, callback queue, and microtask loop under the hood.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Introduction & Single-Threaded JS" },
+      { time: "03:15", seconds: 195, title: "The Call Stack (LIFO)" },
+      { time: "07:20", seconds: 440, title: "Blocking Behavior & Slow Synchronous Code" },
+      { time: "11:45", seconds: 705, title: "Asynchronous Callbacks & Web APIs" },
+      { time: "16:30", seconds: 990, title: "The Task Queue & Event Loop Mechanism" },
+      { time: "22:15", seconds: 1335, title: "Microtasks, Macrotasks & Render Batching" }
+    ]
+  },
+  "production-rest-apis-express-ts": {
+    youtubeVideoId: "SccSCuHhOw0",
+    title: "Learn Express JS & REST API Architecture In Depth",
+    channelName: "Web Dev Simplified",
+    duration: "35:14",
+    summary: "Learn how to architect clean REST API routes, chain Express middleware, handle request bodies safely, and structure modular controllers.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Express Server Setup & Initial Config" },
+      { time: "08:15", seconds: 495, title: "Route Handlers & HTTP Methods (GET, POST, PUT, DELETE)" },
+      { time: "18:30", seconds: 1110, title: "Middleware Pipeline Chaining & Next()" },
+      { time: "28:10", seconds: 1690, title: "Error Handling & Clean JSON Response Formatting" }
+    ]
+  },
+  "javascript-array-methods": {
+    youtubeVideoId: "R8rmfD9Y5-c",
+    title: "8 Must Know JavaScript Array Methods",
+    channelName: "Web Dev Simplified",
+    duration: "20:41",
+    summary: "Master map(), filter(), reduce(), find(), some(), every() in modern immutable JavaScript.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Overview of Array Methods" },
+      { time: "01:25", seconds: 85, title: "filter() - Immutability & Predicates" },
+      { time: "05:10", seconds: 310, title: "map() - Transforming Elements" },
+      { time: "08:45", seconds: 525, title: "find() - Locating Single Objects" },
+      { time: "12:30", seconds: 750, title: "reduce() - Accumulator Aggregations" }
+    ]
+  },
+  "dom-manipulation-events": {
+    youtubeVideoId: "y17RuWkWdn8",
+    title: "Learn DOM Manipulation In 18 Minutes",
+    channelName: "Web Dev Simplified",
+    duration: "23:14",
+    summary: "Master the Document Object Model, selecting nodes, event bubbling, and high-performance event delegation.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "What is the DOM?" },
+      { time: "04:15", seconds: 255, title: "Adding & Removing Elements" },
+      { time: "10:30", seconds: 630, title: "Modifying Attributes & Classes" },
+      { time: "15:45", seconds: 945, title: "Event Listeners & Event Delegation" }
+    ]
+  },
+  "understanding-the-dom": {
+    youtubeVideoId: "y17RuWkWdn8",
+    title: "Learn DOM Manipulation In 18 Minutes",
+    channelName: "Web Dev Simplified",
+    duration: "23:14",
+    summary: "Master the Document Object Model, selecting nodes, event bubbling, and high-performance event delegation."
+  },
+  "modern-html5-semantic-structure": {
+    youtubeVideoId: "kGW8Al_cga4",
+    title: "HTML5 Semantics Tutorial",
+    channelName: "Net Ninja",
+    duration: "14:20",
+    summary: "Building accessible and SEO-friendly document structures using modern HTML5 tags."
+  },
+
+  // AI & Machine Learning
+  "numpy-tensor-vectorization": {
+    youtubeVideoId: "QUT1VHiLmmI",
+    title: "Python NumPy Full Masterclass for Beginners & Data Science",
+    channelName: "Keith Galli | freeCodeCamp.org",
+    duration: "59:45",
+    summary: "Master contiguous multidimensional array indexing, mathematical vectorization, broadcasting rules, and high-performance linear algebra.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "NumPy vs Python Lists Speed Comparison" },
+      { time: "12:15", seconds: 735, title: "Array Creation & Contiguous Memory Layout" },
+      { time: "28:40", seconds: 1720, title: "Vectorized Arithmetic & Broadcasting Rules" },
+      { time: "44:10", seconds: 2650, title: "Linear Algebra, Matrix Dot Products & Inverses" }
+    ]
+  },
+  "numpy-vectorization": {
+    youtubeVideoId: "QUT1VHiLmmI",
+    title: "Python NumPy Full Masterclass for Beginners & Data Science",
+    channelName: "Keith Galli | freeCodeCamp.org",
+    duration: "59:45",
+    summary: "Master contiguous multidimensional array indexing, mathematical vectorization, broadcasting rules, and high-performance linear algebra."
+  },
+  "pytorch-autograd-backprop": {
+    youtubeVideoId: "MswxJw-8PvE",
+    title: "PyTorch Autograd Explained: Computational Graphs & Backpropagation",
+    channelName: "Elliot Waite",
+    duration: "18:40",
+    summary: "Visual walkthrough of dynamic acyclic computational graphs in PyTorch, tracking gradient tensors, and executing loss.backward().",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "What is Automatic Differentiation?" },
+      { time: "04:15", seconds: 255, title: "Tensors with requires_grad=True" },
+      { time: "09:30", seconds: 570, title: "Building the Forward Graph Dynamically" },
+      { time: "14:10", seconds: 850, title: "Executing Backpropagation (.backward())" }
+    ]
+  },
+  "pandas-data-wrangling": {
+    youtubeVideoId: "ZyhVh-qRZPA",
+    title: "Python Pandas Data Analysis & Feature Wrangling Tutorial",
+    channelName: "Corey Schafer",
+    duration: "55:12",
+    summary: "Comprehensive hands-on guide to loading tabular data, inspecting column distributions, imputing missing values, and engineering clean features."
+  },
+  "linear-regression-gradient-descent": {
+    youtubeVideoId: "sDv4f4s2SB8",
+    title: "Gradient Descent, Step-by-Step",
+    channelName: "StatQuest with Josh Starmer",
+    duration: "23:54",
+    summary: "Visual step-by-step intuitive breakdown of cost functions and gradient descent."
+  },
+  "neural-network-foundations": {
+    youtubeVideoId: "aircAruvnKk",
+    title: "But what is a neural network? | Deep learning chapter 1",
+    channelName: "3Blue1Brown",
+    duration: "19:13",
+    summary: "The iconic visual guide to artificial neurons, layers, activations, and weights."
+  },
+
+  // App Development
+  "react-native-hermes-architecture": {
+    youtubeVideoId: "0-S5a0eXPoc",
+    title: "React Native Architecture, Hermes VM & Native Bridge",
+    channelName: "Programming with Mosh",
+    duration: "2:04:15",
+    summary: "Comprehensive walkthrough of the React Native runtime, how Hermes optimizes bytecode ahead of time, and bridging JS to iOS/Android views.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Mobile Architecture & Shadow DOM Tree" },
+      { time: "18:20", seconds: 1100, title: "Native Bridge vs JSI Architecture" },
+      { time: "38:40", seconds: 2320, title: "Hermes JavaScript Engine & Instant Startup" },
+      { time: "55:10", seconds: 3310, title: "Core Mobile Components & Platform Styles" }
+    ]
+  },
+  "react-navigation-safe-area-storage": {
+    youtubeVideoId: "zUfPhL_EU2Y",
+    title: "React Navigation Complete Guide: Stacks, Bottom Tabs & Safe Areas",
+    channelName: "Code with Beto",
+    duration: "24:30",
+    summary: "Master mobile navigation hierarchy, stack transitions, bottom tab bars, notch safe area insets, and state persistence with AsyncStorage.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Navigation Container & App Scaffold" },
+      { time: "06:15", seconds: 375, title: "Native Stack Navigator & Transitions" },
+      { time: "12:40", seconds: 760, title: "Bottom Tabs & Custom Route Icons" },
+      { time: "18:20", seconds: 1100, title: "Safe Area Insets & Notch Handling" }
+    ]
+  },
+
+  // Cybersecurity (All Slugs & Aliases!)
+  "tcp-ip-network-protocols": {
+    youtubeVideoId: "F27PLin3TV0",
+    title: "TCP 3-Way Handshake & Network Packet Walkthrough",
+    channelName: "Ben Eater",
+    duration: "18:22",
+    summary: "In-depth visual packet breakdown of SYN, SYN-ACK, and ACK transmissions, sequence numbers, checksum validation, and teardown states.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Connection-Oriented vs Connectionless Transport" },
+      { time: "04:10", seconds: 250, title: "The SYN Packet & Initial Sequence Numbers (ISN)" },
+      { time: "09:20", seconds: 560, title: "SYN-ACK Server Response & Acknowledgement" },
+      { time: "14:15", seconds: 855, title: "Client ACK & Full Duplex Stream Established" }
+    ]
+  },
+  "tcp-handshake-packet-analysis": {
+    youtubeVideoId: "F27PLin3TV0",
+    title: "TCP 3-Way Handshake & Network Packet Walkthrough",
+    channelName: "Ben Eater",
+    duration: "18:22",
+    summary: "In-depth visual packet breakdown of SYN, SYN-ACK, and ACK transmissions, sequence numbers, checksum validation, and teardown states.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Connection-Oriented vs Connectionless Transport" },
+      { time: "04:10", seconds: 250, title: "The SYN Packet & Initial Sequence Numbers (ISN)" },
+      { time: "09:20", seconds: 560, title: "SYN-ACK Server Response & Acknowledgement" },
+      { time: "14:15", seconds: 855, title: "Client ACK & Full Duplex Stream Established" }
+    ]
+  },
+  "packet-analysis-wireshark": {
+    youtubeVideoId: "lb1Dw0elw0Q",
+    title: "Learn Wireshark in 10 minutes - Wireshark Tutorial for Beginners",
+    channelName: "Vinsloev Academy",
+    duration: "10:45",
+    summary: "Capture live network traffic, apply Wireshark display filters, and follow raw TCP/HTTP streams.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Interface Selection & Capture Setup" },
+      { time: "03:15", seconds: 195, title: "Display Filters: ip.addr & tcp.port" },
+      { time: "06:40", seconds: 400, title: "Following TCP & HTTP Streams" },
+      { time: "09:10", seconds: 550, title: "Detecting Anomalous Traffic" }
+    ]
+  },
+  "sql-injection-defense": {
+    youtubeVideoId: "_jKylhJtPmI",
+    title: "Hacking Websites with SQL Injection - Computerphile",
+    channelName: "Computerphile",
+    duration: "12:12",
+    summary: "Understanding SQL injection mechanics, union-based extraction, and parameterized statement defenses.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "What is SQL Injection?" },
+      { time: "03:30", seconds: 210, title: "Bypassing Authentication with \' OR \'1\'=\'1" },
+      { time: "07:15", seconds: 435, title: "Extracting Hidden Data" },
+      { time: "10:20", seconds: 620, title: "Parameterized Queries Defense" }
+    ]
+  },
+  "cross-site-scripting-csp": {
+    youtubeVideoId: "EoaDgUgS6QA",
+    title: "Cross-Site Scripting (XSS) Explained - PwnFunction",
+    channelName: "PwnFunction",
+    duration: "11:45",
+    summary: "Visual demonstration of reflected, stored, and DOM-based XSS attacks, session stealing, and Content Security Policy (CSP) headers.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Introduction to XSS" },
+      { time: "02:40", seconds: 160, title: "Reflected vs Stored XSS" },
+      { time: "05:50", seconds: 350, title: "DOM-Based XSS Vectors" },
+      { time: "08:30", seconds: 510, title: "Remediation & CSP Headers" }
+    ]
+  },
+  "cryptography-tls-rsa": {
+    youtubeVideoId: "0TLDTodL7Lc",
+    title: "Transport Layer Security (TLS) - Computerphile",
+    channelName: "Computerphile",
+    duration: "14:32",
+    summary: "How asymmetric RSA key exchange and symmetric AES session keys secure web traffic against eavesdropping and MITM attacks.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Why Encrypt Traffic?" },
+      { time: "04:10", seconds: 250, title: "Asymmetric vs Symmetric Encryption" },
+      { time: "08:30", seconds: 510, title: "The TLS Handshake Protocol" },
+      { time: "12:15", seconds: 735, title: "Certificates & Public Key Infrastructure (PKI)" }
+    ]
+  },
+  "linux-hardening-firewalls": {
+    youtubeVideoId: "KPIvbrHoT64",
+    title: "How to Secure Your Linux Server through Firewall | UFW & iptables Basics",
+    channelName: "WsCube Cyber Security",
+    duration: "22:15",
+    summary: "Configuring UFW rules, default drop policies, SSH port hardening, and defending Linux systems against unauthorized access.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Linux Security Overview" },
+      { time: "05:10", seconds: 310, title: "UFW Firewall Installation & Status" },
+      { time: "11:20", seconds: 680, title: "Allowing Specific Ports (SSH, HTTP, HTTPS)" },
+      { time: "17:45", seconds: 1065, title: "Default Drop Incoming & Enable Firewall" }
+    ]
+  },
+  "web-security-owasp-top-10": {
+    youtubeVideoId: "YYe0FdfdgDU",
+    title: "OWASP Top 10 Web Application Security Risks & Defenses",
+    channelName: "freeCodeCamp.org",
+    duration: "42:10",
+    summary: "Practical exploitation and prevention of broken access control, SQL injection, cross-site scripting (XSS), SSRF, and insecure configurations."
+  },
+
+  // Data Analytics
+  "sql-window-functions-partitioning": {
+    youtubeVideoId: "Ww71knvhQ-s",
+    title: "SQL Window Functions: ROW_NUMBER, RANK, DENSE_RANK & PARTITION BY",
+    channelName: "techTFQ",
+    duration: "25:18",
+    summary: "Master non-collapsing window calculations, partitioning data into groups, computing running totals, moving averages, and top-N ranking.",
+    chapters: [
+      { time: "00:00", seconds: 0, title: "Aggregate vs Analytical Window Functions" },
+      { time: "05:20", seconds: 320, title: "ROW_NUMBER() Syntax & Usage" },
+      { time: "11:40", seconds: 700, title: "PARTITION BY Clause in Real Datasets" },
+      { time: "19:15", seconds: 1155, title: "RANK() vs DENSE_RANK() Differences" }
+    ]
+  },
+  "sql-joins-subqueries": {
+    youtubeVideoId: "2HVMiPPuPIM",
+    title: "SQL Joins Tutorial for Beginners",
+    channelName: "Joey Blue",
+    duration: "18:50",
+    summary: "Clear visual diagrams for Inner, Left, Right, and Full Outer Joins."
+  },
+  "exploratory-data-analysis": {
+    youtubeVideoId: "GPVsHOlRBBI",
+    title: "Data Analysis with Python Course - Numpy, Pandas, EDA",
+    channelName: "freeCodeCamp.org",
+    duration: "4:15:20",
+    summary: "Full masterclass on exploratory data analysis, plotting distributions, and finding correlations."
+  },
+  "pandas-data-wrangling-feature-engineering": {
+    youtubeVideoId: "ZyhVh-qRZPA",
+    title: "Python Pandas Data Analysis & Feature Wrangling Tutorial",
+    channelName: "Corey Schafer",
+    duration: "55:12",
+    summary: "Comprehensive hands-on guide to loading tabular data, inspecting column distributions, imputing missing values, and engineering clean features."
+  }
+};
+
+export function getTopicVideo(slug?: string, title?: string, track?: string): LessonVideo {
+  if (slug && TOPIC_VIDEOS[slug]) {
+    return TOPIC_VIDEOS[slug];
+  }
+  const s = (slug || "").toLowerCase();
+  const t = (title || "").toLowerCase();
+
+  if (s.includes("tcp") || t.includes("tcp") || s.includes("packet") || t.includes("packet")) {
+    return TOPIC_VIDEOS["tcp-ip-network-protocols"];
+  }
+  if (s.includes("wireshark") || t.includes("wireshark")) {
+    return TOPIC_VIDEOS["packet-analysis-wireshark"];
+  }
+  if (s.includes("sql-injection") || t.includes("sql injection") || s.includes("sqli")) {
+    return TOPIC_VIDEOS["sql-injection-defense"];
+  }
+  if (s.includes("xss") || t.includes("xss") || s.includes("cross-site") || t.includes("scripting")) {
+    return TOPIC_VIDEOS["cross-site-scripting-csp"];
+  }
+  if (s.includes("crypto") || t.includes("crypto") || s.includes("tls") || t.includes("tls") || s.includes("ssl") || t.includes("ssl")) {
+    return TOPIC_VIDEOS["cryptography-tls-rsa"];
+  }
+  if (s.includes("linux") || t.includes("linux") || s.includes("firewall") || t.includes("firewall")) {
+    return TOPIC_VIDEOS["linux-hardening-firewalls"];
+  }
+  if (s.includes("owasp") || t.includes("owasp") || s.includes("vulnerab") || t.includes("vulnerab")) {
+    return TOPIC_VIDEOS["web-security-owasp-top-10"];
+  }
+  if (s.includes("numpy") || t.includes("numpy") || s.includes("vector")) {
+    return TOPIC_VIDEOS["numpy-tensor-vectorization"];
+  }
+  if (s.includes("pandas") || t.includes("pandas") || s.includes("wrangling")) {
+    return TOPIC_VIDEOS["pandas-data-wrangling-feature-engineering"];
+  }
+  if (s.includes("gradient") || t.includes("gradient") || s.includes("regression")) {
+    return TOPIC_VIDEOS["linear-regression-gradient-descent"];
+  }
+  if (s.includes("neural") || t.includes("neural") || s.includes("deep")) {
+    return TOPIC_VIDEOS["neural-network-foundations"];
+  }
+  if (s.includes("pytorch") || t.includes("pytorch") || s.includes("autograd")) {
+    return TOPIC_VIDEOS["pytorch-autograd-backprop"];
+  }
+  if (s.includes("dom") || t.includes("dom") || s.includes("event")) {
+    return TOPIC_VIDEOS["dom-manipulation-events"];
+  }
+  if (s.includes("array") || t.includes("array") || s.includes("map")) {
+    return TOPIC_VIDEOS["javascript-array-methods"];
+  }
+  if (s.includes("window") || t.includes("window") || s.includes("partition")) {
+    return TOPIC_VIDEOS["sql-window-functions-partitioning"];
+  }
+  if (s.includes("join") || t.includes("join") || s.includes("sql")) {
+    return TOPIC_VIDEOS["sql-joins-subqueries"];
+  }
+  if (s.includes("eda") || t.includes("exploratory") || s.includes("data")) {
+    return TOPIC_VIDEOS["exploratory-data-analysis"];
+  }
+  if (s.includes("navigation") || t.includes("navigation")) {
+    return TOPIC_VIDEOS["react-navigation-safe-area-storage"];
+  }
+  if (s.includes("native") || t.includes("mobile") || s.includes("hermes")) {
+    return TOPIC_VIDEOS["react-native-hermes-architecture"];
+  }
+
+  const normalizedTrack = normalizeTrackSlug(track);
+  if (normalizedTrack === "cybersecurity") return TOPIC_VIDEOS["tcp-ip-network-protocols"];
+  if (normalizedTrack === "ai-ml") return TOPIC_VIDEOS["numpy-tensor-vectorization"];
+  if (normalizedTrack === "data-analytics") return TOPIC_VIDEOS["sql-window-functions-partitioning"];
+  if (normalizedTrack === "app-dev") return TOPIC_VIDEOS["react-native-hermes-architecture"];
+  return TOPIC_VIDEOS["js-event-loop-react-state"];
+}
+
 export function normalizeTrackSlug(track?: string): string {
   if (!track) return "web-dev";
   const lower = track.toLowerCase().trim();
@@ -1096,8 +1463,13 @@ export function getCuratedLessons(trackSlug?: string): Lesson[] {
 
 export function getCuratedLessonBySlug(slug: string): Lesson | undefined {
   for (const trackLessons of Object.values(CURATED_LESSONS)) {
-    const found = trackLessons.find((l) => l.slug === slug);
-    if (found) return found;
+    const found = trackLessons.find((l) => l.slug === slug || (slug === 'tcp-ip-network-protocols' && l.slug === 'tcp-handshake-packet-analysis'));
+    if (found) {
+      if (!found.video) {
+        found.video = getTopicVideo(slug, found.title, found.track);
+      }
+      return found;
+    }
   }
   return undefined;
 }
