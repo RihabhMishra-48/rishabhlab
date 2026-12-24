@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit Report — run-mxzypwms-b90ac3</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; max-width: 1080px; margin: 0 auto; padding: 32px; background: #f8fafc; }
+  h1 { margin: 0 0 8px; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 20px 0 28px; }
+  .stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+  .stat .num { font-size: 24px; font-weight: 700; }
+  .stat .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 14px; break-inside: avoid; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .badge { color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .meta { color: #64748b; font-size: 12px; margin-left: auto; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #475569; margin-bottom: 8px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  p { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+  pre.diff { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>Autonomous Website Audit &amp; Remediation Report</h1>
+  <p style="color:#64748b">Generated 2026-12-23T10:01:57.104Z · Run <code>run-mxzypwms-b90ac3</code> · Target: http://127.0.0.1:4173</p>
+  <div class="stats">
+    <div class="stat"><div class="num">3</div><div class="lbl">Total</div></div>
+    <div class="stat"><div class="num" style="color:#b91c1c">1</div><div class="lbl">P0 Critical</div></div>
+    <div class="stat"><div class="num" style="color:#c2410c">0</div><div class="lbl">P1 High</div></div>
+    <div class="stat"><div class="num" style="color:#a16207">0</div><div class="lbl">P2 Medium</div></div>
+    <div class="stat"><div class="num" style="color:#1d4ed8">2</div><div class="lbl">P3 Low</div></div>
+    <div class="stat"><div class="num">47%</div><div class="lbl">Coverage</div></div>
+  </div>
+  
+      <div class="card">
+        <div class="card-head">
+          <span class="badge" style="background:#b91c1c">P0</span>
+          <strong>npm audit found 4 vulnerable package(s) in client/ (1 critical, 1 high, 2 moderate)</strong>
+          <span class="meta">Code Quality &amp; Dependencies · Confirmed · OPEN</span>
+        </div>
+        <div class="meta-line">
+          <span>ID: <code>FND-mxzypxx8-55ca86</code></span>
+          
+          <span>File: <code>client/package.json</code></span>
+          <span>Tool: <code>npm-audit</code></span>
+        </div>
+        <p><b>Evidence:</b> npm audit --json in client/ reported: critical=1, high=1, moderate=2, low=0. Sample packages: esbuild, react-router, react-router-dom, vite.</p>
+        <p><b>Root Cause:</b> Outdated transitive or direct npm packages.</p>
+        <p><b>Recommended Fix:</b> Review `npm audit --prefix client` and upgrade affected packages carefully (major upgrades require explicit human approval).</p>
+        <p><b>Regression Test:</b> Re-run `npm audit --prefix client --omit=dev` and verify critical/high count is 0.</p>
+        
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="badge" style="background:#1d4ed8">P3</span>
+          <strong>dangerouslySetInnerHTML used in PracticeQuestionsArena.tsx</strong>
+          <span class="meta">Application Security · Needs manual verification · NEEDS_MANUAL_REVIEW</span>
+        </div>
+        <div class="meta-line">
+          <span>ID: <code>FND-mxzypxx8-f970a7</code></span>
+          
+          <span>File: <code>client/src/components/pycode/PracticeQuestionsArena.tsx:143</code></span>
+          <span>Tool: <code>builtin-static-security-scanner</code></span>
+        </div>
+        <p><b>Evidence:</b> Line 143: dangerouslySetInnerHTML={{ __html: cleanPyCodeHtml(question.description) }} (sanitizer detected in file: true)</p>
+        <p><b>Root Cause:</b> Rich content rendered via dangerouslySetInnerHTML instead of structured React nodes.</p>
+        <p><b>Recommended Fix:</b> Sanitize input with DOMPurify before rendering or replace with a safe React markdown component.</p>
+        <p><b>Regression Test:</b> Pass an HTML payload containing &lt;img src=x onerror=alert(1)&gt; and assert script never executes.</p>
+        
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="badge" style="background:#1d4ed8">P3</span>
+          <strong>Legacy MongoDB/Mongoose dependencies still listed in server/package.json</strong>
+          <span class="meta">Code Quality &amp; Dependencies · Confirmed · OPEN</span>
+        </div>
+        <div class="meta-line">
+          <span>ID: <code>FND-mxzypxx8-89d364</code></span>
+          
+          <span>File: <code>server/package.json</code></span>
+          <span>Tool: <code>builtin-static-security-scanner</code></span>
+        </div>
+        <p><b>Evidence:</b> server/package.json includes mongoose (^9.13.6) and mongodb-memory-server (none) despite migrating to Supabase PostgreSQL.</p>
+        <p><b>Root Cause:</b> Post-migration cleanup was not completed.</p>
+        <p><b>Recommended Fix:</b> Confirm zero active runtime references to mongoose, then uninstall mongoose &amp; mongodb-memory-server (dependency change requires review).</p>
+        <p><b>Regression Test:</b> Run `npm run build --prefix server` and verify /api/health passes without MongoDB packages.</p>
+        
+      </div>
+</body>
+</html>

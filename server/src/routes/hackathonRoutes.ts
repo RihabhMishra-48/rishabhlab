@@ -319,7 +319,7 @@ router.get('/', async (req, res) => {
 
       if (isMongoReady) {
         try {
-          hackathon = await HackathonPlan.create(defaultData);
+          hackathon = await HackathonPlan.create(defaultData as any);
         } catch (e) {
           hackathon = { _id: 'default-hackathon', ...defaultData };
         }

@@ -415,12 +415,58 @@ export const LessonDetailPage: React.FC = () => {
         if (printMatches) {
           output = printMatches
             .map((m) => {
-              const inner = m.replace(/^print\(/, '').replace(/\)$/, '');
-              try {
-                return eval(inner);
-              } catch {
-                return inner.replace(/['\"]/g, '');
+              const inner = m.replace(/^print\(/, '').replace(/\)$/, '').trim();
+              // Safe literal evaluation without eval(): handles quoted strings, numbers, booleans, and simple + - * / expressions
+              if ((inner.startsWith("'") && inner.endsWith("'")) || (inner.startsWith('"') && inner.endsWith('"'))) {
+                return inner.slice(1, -1);
               }
+              if (/^-?\d+(\.\d+)?$/.test(inner)) {
+                return inner;
+              }
+              if (/^[\d\s+\-*/().]+$/.test(inner)) {
+                try {
+                  // Safe recursive-descent arithmetic parser (zero eval / zero Function)
+                  const tokens = inner.match(/\d+(?:\.\d+)?|[+\-*/()]/g) || [];
+                  let pos = 0;
+                  const parseExpr = (): number => {
+                    let val = parseTerm();
+                    while (tokens[pos] === '+' || tokens[pos] === '-') {
+                      const op = tokens[pos++];
+                      val = op === '+' ? val + parseTerm() : val - parseTerm();
+                    }
+                    return val;
+                  };
+                  const parseTerm = (): number => {
+                    let val = parseFactor();
+                    while (tokens[pos] === '*' || tokens[pos] === '/') {
+                      const op = tokens[pos++];
+                      const rhs = parseFactor();
+                      val = op === '*' ? val * rhs : rhs !== 0 ? val / rhs : NaN;
+                    }
+                    return val;
+                  };
+                  const parseFactor = (): number => {
+                    if (tokens[pos] === '(') {
+                      pos++;
+                      const v = parseExpr();
+                      if (tokens[pos] === ')') pos++;
+                      return v;
+                    }
+                    if (tokens[pos] === '-') {
+                      pos++;
+                      return -parseFactor();
+                    }
+                    return Number(tokens[pos++]);
+                  };
+                  const result = parseExpr();
+                  if (Number.isFinite(result) && pos === tokens.length) {
+                    return String(result);
+                  }
+                } catch {
+                  return inner;
+                }
+              }
+              return inner.replace(/['"]/g, '');
             })
             .join('\n');
         }

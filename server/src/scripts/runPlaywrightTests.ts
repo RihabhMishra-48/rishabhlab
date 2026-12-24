@@ -71,8 +71,14 @@ async function runTestSuite() {
       const passwordInput = page.locator('input[type="password"]').first();
       const submitBtn = page.locator('button[type="submit"]').first();
 
-      await emailInput.fill('admin@rishabhlabs.com');
-      await passwordInput.fill('Admin@123');
+      const adminEmail = process.env.TEST_ADMIN_EMAIL || '';
+      const adminPassword = process.env.TEST_ADMIN_PASSWORD || '';
+      if (!adminEmail || !adminPassword) {
+        throw new Error('Set TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD environment variables before running this suite.');
+      }
+
+      await emailInput.fill(adminEmail);
+      await passwordInput.fill(adminPassword);
       await submitBtn.click();
 
       // Wait for navigation to /admin

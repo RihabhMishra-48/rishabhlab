@@ -52,6 +52,16 @@ export const PythonHubPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      {/* Page Heading for semantics & screen readers */}
+      <div className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+          Python Practice Hub
+        </h1>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+          Practice curated Python challenges, review codeathons, and track your workspace progress.
+        </p>
+      </div>
+
       {/* Student Profile Quick Stats Header (If Logged In) */}
       {user?.email && (
         <StudentProfileHeader
@@ -67,7 +77,7 @@ export const PythonHubPage: React.FC = () => {
           <div className="inline-flex items-center p-1 rounded-2xl bg-neutral-100 dark:bg-[#1a1a1e] border border-neutral-200/90 dark:border-neutral-800 gap-1 min-w-max shadow-2xs">
             <button
               onClick={() => setActiveTab('practice')}
-              className={`flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+              className={`flex items-center justify-center gap-2 min-h-[40px] px-5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                 activeTab === 'practice'
                   ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'

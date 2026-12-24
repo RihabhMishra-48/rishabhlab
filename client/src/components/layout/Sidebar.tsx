@@ -39,8 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const isAdmin = Boolean(
     user?.role === 'super_admin' ||
-    user?.role === 'admin' ||
-    user?.email?.toLowerCase() === 'mishrarishabh2006@gmail.com'
+    user?.role === 'admin'
   );
   const [isAdminUpperCollapsed, setIsAdminUpperCollapsed] = useState<boolean>(true);
   const [activeItem, setActiveItem] = useState<string | null>(null);
@@ -246,7 +245,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Specialized Labs & Portals */}
         <div className="pt-3 border-t border-neutral-200/60 dark:border-neutral-800/60 space-y-1">
           {!isCollapsed ? (
-            <div className="px-3 pb-1 text-[10px] uppercase tracking-wider font-bold text-neutral-400 dark:text-neutral-500">
+            <div className="px-3 pb-1 text-[10px] uppercase tracking-wider font-bold text-neutral-600 dark:text-neutral-400">
               {user?.role === 'super_admin' || user?.role === 'college_admin'
                 ? 'Portals & Labs'
                 : 'Labs & Tools'}
@@ -434,7 +433,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
 
           {/* Platform Admin */}
-          {(user?.role === 'super_admin' || user?.role === 'admin' || user?.email?.toLowerCase() === 'mishrarishabh2006@gmail.com') && (
+          {(user?.role === 'super_admin' || user?.role === 'admin') && (
             <NavLink
               to="/admin"
               onClick={handleItemClick}

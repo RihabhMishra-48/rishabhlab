@@ -102,6 +102,9 @@ export const PricingPage: React.FC = () => {
           <div className="pt-4 flex items-center justify-center gap-3 text-xs font-semibold">
             <span className={!billingAnnual ? 'text-neutral-900 dark:text-white' : 'text-neutral-500'}>Monthly</span>
             <button
+              type="button"
+              aria-label="Toggle annual billing"
+              aria-pressed={billingAnnual}
               onClick={() => setBillingAnnual(!billingAnnual)}
               className="relative w-12 h-6 rounded-full bg-neutral-300 dark:bg-neutral-800 p-0.5 transition-colors"
             >
@@ -111,8 +114,8 @@ export const PricingPage: React.FC = () => {
                 }`}
               ></div>
             </button>
-            <span className={billingAnnual ? 'text-neutral-900 dark:text-white' : 'text-neutral-500'}>
-              Annual <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full font-bold ml-1">Save 25%</span>
+            <span className={billingAnnual ? 'text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-400'}>
+              Annual <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 rounded-full font-bold ml-1">Save 25%</span>
             </span>
           </div>
         </div>
@@ -139,7 +142,7 @@ export const PricingPage: React.FC = () => {
 
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-xl font-bold text-neutral-900 dark:text-white">{p.name}</h3>
+                    <h2 className="text-xl font-bold text-neutral-900 dark:text-white">{p.name}</h2>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">{p.tagline}</p>
                   </div>
 
@@ -151,7 +154,7 @@ export const PricingPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-3 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                       What's Included:
                     </p>
                     <ul className="space-y-2.5">
@@ -193,7 +196,7 @@ export const PricingPage: React.FC = () => {
 
         {/* Enterprise / College Plan Callout */}
         <div className="p-5 sm:p-8 rounded-2xl bg-neutral-100 dark:bg-[#212121] border border-neutral-200 dark:border-neutral-800 text-center max-w-2xl mx-auto space-y-3">
-          <h3 className="font-bold text-sm text-neutral-900 dark:text-white">Looking for Campus or University Partnerships?</h3>
+          <h2 className="font-bold text-sm text-neutral-900 dark:text-white">Looking for Campus or University Partnerships?</h2>
           <p className="text-xs text-neutral-600 dark:text-neutral-400">
             We partner directly with leading institutions to provide cohort-wide execution tracking, faculty dashboards, and hackathon incubation.
           </p>

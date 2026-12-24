@@ -3,6 +3,7 @@ import {
   Link
 } from 'react-router-dom';
 import { api, hasAuthToken } from '../../services/api';
+import { supabase, isSupabaseConfigured } from '../../services/supabase';
 import { useAuth } from '../../context/AuthContext';
 import { UserAvatar } from '../../components/common/UserAvatar';
 import { CustomDropdown } from '../../components/common/CustomDropdown';
@@ -171,7 +172,6 @@ export const ProfilePage: React.FC = () => {
 
       // 2. Sync to Supabase profiles table if available
       try {
-        const { supabase, isSupabaseConfigured } = await import('../../services/supabase');
         if (isSupabaseConfigured && user?.id) {
           const updateData: any = {
             full_name: formData.name.trim() || user?.name || 'Engineer',

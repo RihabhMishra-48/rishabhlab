@@ -82,8 +82,8 @@ export const AppLayout: React.FC = () => {
           <NavLink
             to="/dashboard"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
-                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-500'
+              `flex flex-col items-center justify-center min-w-[48px] min-h-[40px] gap-1 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >
@@ -94,8 +94,8 @@ export const AppLayout: React.FC = () => {
           <NavLink
             to="/roadmap"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
-                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-500'
+              `flex flex-col items-center justify-center min-w-[48px] min-h-[40px] gap-1 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >
@@ -106,8 +106,8 @@ export const AppLayout: React.FC = () => {
           <NavLink
             to="/practice"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
-                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-500'
+              `flex flex-col items-center justify-center min-w-[48px] min-h-[40px] gap-1 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >
@@ -118,8 +118,8 @@ export const AppLayout: React.FC = () => {
           <NavLink
             to="/missions"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
-                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-500'
+              `flex flex-col items-center justify-center min-w-[48px] min-h-[40px] gap-1 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >
@@ -130,8 +130,8 @@ export const AppLayout: React.FC = () => {
           <NavLink
             to="/profile"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
-                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-500'
+              `flex flex-col items-center justify-center min-w-[48px] min-h-[40px] gap-1 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-blue-600 dark:text-white font-semibold' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >
@@ -145,7 +145,6 @@ export const AppLayout: React.FC = () => {
       <div className={isFullScreenWorkspace ? 'hidden lg:block' : 'block'}>
         <MascotCompanion />
       </div>
-      <CommandPalette isOpen={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} />
       <CommandPalette isOpen={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} />
     </div>
   );

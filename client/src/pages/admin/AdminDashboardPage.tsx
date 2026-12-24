@@ -126,7 +126,7 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   const fetchAllData = async () => {
-    const isSuperAdmin = user?.role === 'super_admin' || user?.role === 'admin' || user?.email?.toLowerCase() === 'mishrarishabh2006@gmail.com';
+    const isSuperAdmin = user?.role === 'super_admin' || user?.role === 'admin';
     if (!user || !isSuperAdmin) {
       setLoading(false);
       return;
@@ -1267,7 +1267,7 @@ export const AdminDashboardPage: React.FC = () => {
                     })
                     .map((u) => {
                       const uId = u._id || u.id;
-                      const isProtected = u.email === user?.email || u.email?.toLowerCase() === 'mishrarishabh2006@gmail.com';
+                      const isProtected = u.email === user?.email || u.role === 'super_admin';
                       const isUpdating = updatingUserId === uId;
 
                       return (

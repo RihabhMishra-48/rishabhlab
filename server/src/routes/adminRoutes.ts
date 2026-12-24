@@ -13,6 +13,7 @@ import { DailyMission } from '../models/DailyMission';
 import { Hackathon } from '../models/Hackathon';
 import { hackathonAggregatorService } from '../services/HackathonAggregatorService';
 import { supabase, isSupabaseConfigured } from '../config/supabase';
+import { requireAuth, requireRole } from '../middleware/auth';
 
 const sanitizeAvatar = (url?: string | null) => {
   if (!url) return null;
@@ -21,6 +22,7 @@ const sanitizeAvatar = (url?: string | null) => {
 };
 
 const router = Router();
+router.use(requireAuth, requireRole('super_admin', 'admin'));
 
 // ============================================================================
 // 1. OVERVIEW & METRICS (Live Real-Time Database Metrics)
@@ -1699,7 +1701,7 @@ router.put('/pricing/:key', async (req, res) => {
     if (mongoose.connection.readyState === 1) {
       try {
         plan = await PricingPlan.findOneAndUpdate(
-          { key },
+          { key } as any,
           updateFields,
           { new: true }
         );

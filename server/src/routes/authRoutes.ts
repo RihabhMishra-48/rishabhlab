@@ -175,7 +175,7 @@ const handleVerifyOtp = async (req: any, res: any) => {
             name,
             email: cleanEmail,
             password: passwordHash,
-            role,
+            role: role === 'mentor' ? 'mentor' : 'student',
             college,
             isEmailVerified: true,
             isOnboarded: false,
@@ -719,44 +719,45 @@ router.post('/session-token', async (req, res) => {
     let token = req.headers.authorization?.startsWith('Bearer ')
       ? req.headers.authorization.split(' ')[1]
       : req.body?.token;
-    let userId = req.body?.userId;
-    let email = req.body?.email;
-    let role = req.body?.role || 'student';
 
-    // Verify token if supplied
-    if (token) {
-      try {
-        const decoded = jwt.verify(token, JWT_SECRET) as any;
-        if (decoded?.id) userId = decoded.id;
-        if (decoded?.email) email = decoded.email;
-        if (decoded?.role) role = decoded.role;
-      } catch {
-        // Fallback: Check if valid Supabase token
-        if (isSupabaseConfigured() && supabase) {
-          try {
-            const { data: sbData } = await supabase.auth.getUser(token);
-            if (sbData?.user) {
-              userId = sbData.user.id;
-              email = sbData.user.email;
-              const { data: prof } = await supabase
-                .from('profiles')
-                .select('role')
-                .eq('id', sbData.user.id)
-                .maybeSingle();
-              if (prof?.role) role = prof.role;
-            }
-          } catch {}
-        }
+    // Require a cryptographically verified token (never trust userId/email/role from req.body)
+    if (!token || typeof token !== 'string') {
+      return res.status(401).json({ message: 'Valid verified access token required.' });
+    }
+
+    let userId: string | undefined;
+    let email: string | undefined;
+    let role = 'student';
+    let verified = false;
+
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET) as any;
+      if (decoded?.id) userId = decoded.id;
+      if (decoded?.email) email = decoded.email;
+      if (decoded?.role) role = decoded.role;
+      verified = Boolean(userId || email);
+    } catch {
+      if (isSupabaseConfigured() && supabase) {
+        try {
+          const { data: sbData } = await supabase.auth.getUser(token);
+          if (sbData?.user) {
+            userId = sbData.user.id;
+            email = sbData.user.email;
+            const { data: prof } = await supabase
+              .from('profiles')
+              .select('role')
+              .eq('id', sbData.user.id)
+              .maybeSingle();
+            if (prof?.role) role = prof.role;
+            verified = true;
+          }
+        } catch {}
       }
     }
 
     const cleanEmail = (email || '').toLowerCase().trim();
-    if (!userId && !cleanEmail) {
-      return res.status(401).json({ message: 'Valid user session or token required.' });
-    }
-
-    if (cleanEmail === 'mishrarishabh2006@gmail.com') {
-      role = 'super_admin';
+    if (!verified || (!userId && !cleanEmail)) {
+      return res.status(401).json({ message: 'Invalid or expired access token.' });
     }
 
     const effectiveId = userId || cleanEmail;

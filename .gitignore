@@ -44,3 +44,11 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Audit engine generated artifacts (keep reports & findings-db)
+audit-engine/node_modules/
+audit-engine/dashboard/node_modules/
+audit-engine/dist/
+audit-engine/dashboard/dist/
+audit-engine/data/screenshots/
+audit-engine/data/backups/

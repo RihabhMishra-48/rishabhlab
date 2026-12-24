@@ -267,16 +267,27 @@ router.post('/complete', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-// "Not Sure Yet" Assessment Evaluation
+// "Not Sure Yet" Assessment Evaluation (public diagnostic with lightweight per-IP rate limit)
+const assessmentHits = new Map<string, { count: number; resetAt: number }>();
 router.post('/not-sure-assessment', async (req, res) => {
   try {
-    const { interests, currentSkills, comfortLevel, preferredWork, timeAvailability } = req.body;
+    const ip = req.ip || 'unknown';
+    const now = Date.now();
+    const bucket = assessmentHits.get(ip);
+    if (!bucket || now > bucket.resetAt) {
+      assessmentHits.set(ip, { count: 1, resetAt: now + 60_000 });
+    } else if (bucket.count >= 20) {
+      return res.status(429).json({ message: 'Too many assessment requests. Please wait a minute.' });
+    } else {
+      bucket.count += 1;
+    }
+    const { interests, currentSkills, comfortLevel, preferredWork, timeAvailability } = req.body || {};
     const result = await aiService.evaluateNotSurePath({
-      interests: interests || [],
-      currentSkills: currentSkills || [],
-      comfortLevel: comfortLevel || 'Beginner',
-      preferredWork: preferredWork || 'Visual & Interactive',
-      timeAvailability: timeAvailability || '2 hours/day',
+      interests: Array.isArray(interests) ? interests.slice(0, 12).map(String) : [],
+      currentSkills: Array.isArray(currentSkills) ? currentSkills.slice(0, 20).map(String) : [],
+      comfortLevel: typeof comfortLevel === 'string' ? comfortLevel.slice(0, 40) : 'Beginner',
+      preferredWork: typeof preferredWork === 'string' ? preferredWork.slice(0, 60) : 'Visual & Interactive',
+      timeAvailability: typeof timeAvailability === 'string' ? timeAvailability.slice(0, 40) : '2 hours/day',
     });
     res.json(result);
   } catch (err: any) {

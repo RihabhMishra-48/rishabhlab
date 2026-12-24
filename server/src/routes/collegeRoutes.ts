@@ -3,11 +3,12 @@ import mongoose from 'mongoose';
 import { College } from '../models/CollegeAndReview';
 import { User } from '../models/User';
 import { supabase, isSupabaseConfigured } from '../config/supabase';
+import { requireAuth, requireRole } from '../middleware/auth';
 
 const router = Router();
 
 // GET /api/college/overview?identifier=...
-router.get('/overview', async (req, res) => {
+router.get('/overview', requireAuth, requireRole('college_admin', 'super_admin', 'admin'), async (req, res) => {
   try {
     const identifier = ((req.query.identifier || req.query.name || req.query.id || '') as string).trim().toLowerCase();
     let allColleges: any[] = [];

@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-8 h-8 rounded-full object-cover ring-1 ring-neutral-200 dark:ring-neutral-700 shadow-xs"
             />
             <span className="font-bold text-lg tracking-tight text-neutral-900 dark:text-white">
-              Rishabh<span className="font-medium text-neutral-500 dark:text-neutral-400">Labs</span>
+              Rishabh<span className="font-medium text-neutral-600 dark:text-neutral-300">Labs</span>
             </span>
           </Link>
 
@@ -116,10 +116,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {!isPublicPage && (
           <button
             onClick={onOpenCommandPalette}
-            className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200/70 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 transition-colors w-64 max-w-xs justify-between"
+            className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200/70 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 transition-colors w-64 max-w-xs justify-between"
           >
             <div className="flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-neutral-400" />
+              <Search className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-300" />
               <span>Search missions, problems...</span>
             </div>
             <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded shadow-2xs">
@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {!isPublicPage && onOpenCommandPalette && (
             <button
               onClick={onOpenCommandPalette}
-              className="sm:hidden p-2 rounded-full text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="sm:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-full text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               aria-label="Open search command palette"
               title="Search (⌘K)"
             >
@@ -145,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Dark / Light Toggle */}
           <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-full text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
             aria-label="Toggle theme"
           >
             {isDarkMode ? <Sun className="w-4 h-4 text-neutral-200" /> : <Moon className="w-4 h-4" />}
@@ -279,7 +279,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             ref={mobileButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="lg:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
