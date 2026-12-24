@@ -140,7 +140,7 @@ export const FeaturesPage: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-neutral-900 dark:text-white">{f.title}</h3>
+                    <h2 className="text-base font-bold text-neutral-900 dark:text-white">{f.title}</h2>
                     <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">{f.tagline}</p>
                   </div>
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -150,10 +150,10 @@ export const FeaturesPage: React.FC = () => {
                 <div className="pt-6">
                   <Link
                     to={f.actionUrl}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-white group-hover:text-blue-500 transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[36px] py-1.5 text-xs font-semibold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
                   >
                     <span>Explore feature</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

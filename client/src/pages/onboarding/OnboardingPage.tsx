@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../services/api';
+import { supabase, isSupabaseConfigured } from '../../services/supabase';
 import { useAuth } from '../../context/AuthContext';
 import {
   HelpCircle,
@@ -247,7 +248,6 @@ export const OnboardingPage: React.FC = () => {
 
       // 1. Sync to Supabase directly if configured
       try {
-        const { supabase, isSupabaseConfigured } = await import('../../services/supabase');
         if (isSupabaseConfigured && user?.id) {
           const profilePayload: any = {
             full_name: fullName.trim() || user?.name || 'Engineer',

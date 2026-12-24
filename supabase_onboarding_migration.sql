@@ -33,14 +33,22 @@ ALTER TABLE public.profiles
     ADD CONSTRAINT profiles_role_check 
     CHECK (role IN ('student', 'mentor', 'college_admin', 'super_admin'));
 
--- 3. Automatic Profile Creation Trigger on Supabase Auth Sign Up
+-- 3. Automatic Profile Creation Trigger on Supabase Auth Sign Up (hardened search_path + role allowlist)
 CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 DECLARE
     assigned_role TEXT;
     assigned_status TEXT;
 BEGIN
-    assigned_role := COALESCE(NEW.raw_user_meta_data->>'role', 'student');
+    -- Never trust privileged roles from client-supplied signup metadata
+    assigned_role := CASE
+        WHEN NEW.raw_user_meta_data->>'role' = 'mentor' THEN 'mentor'
+        ELSE 'student'
+    END;
     IF assigned_role = 'mentor' THEN
         assigned_status := 'pending';
     ELSE
@@ -71,12 +79,11 @@ BEGIN
     )
     ON CONFLICT (id) DO UPDATE SET
         full_name = EXCLUDED.full_name,
-        role = EXCLUDED.role,
         avatar_url = COALESCE(EXCLUDED.avatar_url, public.profiles.avatar_url);
 
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 -- Re-attach the trigger on auth.users
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
@@ -88,19 +95,25 @@ CREATE TRIGGER on_auth_user_created
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Public read profiles" ON public.profiles;
-CREATE POLICY "Public read profiles" 
-    ON public.profiles FOR SELECT 
-    USING (true);
-
-DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
-CREATE POLICY "Users can update own profile" 
-    ON public.profiles FOR UPDATE 
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
+CREATE POLICY "Users can view own profile"
+    ON public.profiles FOR SELECT
     USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
+CREATE POLICY "Users can update own profile"
+    ON public.profiles FOR UPDATE
+    USING (auth.uid() = id)
+    WITH CHECK (
+        auth.uid() = id
+        AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+        AND verification_status = (SELECT p.verification_status FROM public.profiles p WHERE p.id = auth.uid())
+    );
+
 DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
-CREATE POLICY "Users can insert own profile" 
-    ON public.profiles FOR INSERT 
-    WITH CHECK (auth.uid() = id);
+CREATE POLICY "Users can insert own profile"
+    ON public.profiles FOR INSERT
+    WITH CHECK (auth.uid() = id AND role IN ('student', 'mentor'));
 
 -- 5. Create Onboarding Records table for history & analytics
 CREATE TABLE IF NOT EXISTS public.onboarding_records (
@@ -154,9 +167,10 @@ CREATE POLICY "Public read mentors"
     USING (true);
 
 DROP POLICY IF EXISTS "Mentors can update own profile" ON public.mentors;
-CREATE POLICY "Mentors can update own profile" 
-    ON public.mentors FOR ALL 
-    USING (true);
+CREATE POLICY "Mentors can update own profile"
+    ON public.mentors FOR UPDATE
+    USING (auth.uid() = user_id)
+    WITH CHECK (auth.uid() = user_id);
 
 -- 7. Seed Initial Domain Mentors (Cybersecurity, Web Dev, AI/ML, App Dev)
 INSERT INTO public.mentors (name, title, company, avatar, topics, experience_years, rating, bio, hourly_rate_inr, domain)

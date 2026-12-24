@@ -17,7 +17,7 @@ router.get('/', async (req, res) => {
     let lessons: any[] = [];
     if (isMongoReady) {
       try {
-        const filter = track ? { track } : {};
+        const filter: Record<string, any> = track ? { track: String(track) } : {};
         lessons = await Lesson.find(filter).sort({ order: 1 });
       } catch (e) {
         console.warn('Mongo find error in lessons:', e);

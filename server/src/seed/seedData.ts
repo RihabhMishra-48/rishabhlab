@@ -1202,7 +1202,7 @@ export const seedDatabase = async () => {
     // Non-destructive seeding for educational content: only insert if collections are currently empty
     const projectCount = await Project.countDocuments();
     if (projectCount === 0) {
-      await Project.create(getCleanProjects());
+      await Project.create(getCleanProjects() as any);
       console.log('✅ [Seed] Seeded baseline industry projects.');
     }
 

@@ -16,13 +16,13 @@ export const Footer: React.FC = () => {
           <span className="italic">"Don't just learn. Know what to do next."</span>
         </div>
 
-        <div className="flex flex-wrap gap-6 text-neutral-600 dark:text-neutral-400 font-medium">
-          <Link to="/" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Home</Link>
-          <Link to="/features" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Features</Link>
-          <Link to="/pricing" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Pricing</Link>
-          <Link to="/about" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Philosophy</Link>
-          <Link to="/college" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Colleges & Campuses</Link>
-          <Link to="/hackathon" className="hover:text-neutral-950 dark:hover:text-white transition-colors">Hackathon Mode</Link>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-neutral-600 dark:text-neutral-400 font-medium">
+          <Link to="/" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Home</Link>
+          <Link to="/features" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Features</Link>
+          <Link to="/pricing" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Pricing</Link>
+          <Link to="/about" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Philosophy</Link>
+          <Link to="/college" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Colleges & Campuses</Link>
+          <Link to="/hackathon" className="inline-flex items-center min-h-[36px] py-1 hover:text-neutral-950 dark:hover:text-white transition-colors">Hackathon Mode</Link>
         </div>
 
         <div>

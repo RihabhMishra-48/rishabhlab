@@ -42,21 +42,39 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 );
 
 -- Automatic Profile Creation Trigger on Supabase Auth Sign Up
+-- Security hardened: fixed search_path + strict allowlist (never trusts admin/college_admin/super_admin from client metadata)
 CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+    assigned_role TEXT;
+    assigned_status TEXT;
 BEGIN
-    INSERT INTO public.profiles (id, email, full_name, role, avatar_url)
+    assigned_role := CASE
+        WHEN NEW.raw_user_meta_data->>'role' = 'mentor' THEN 'mentor'
+        ELSE 'student'
+    END;
+    assigned_status := CASE
+        WHEN assigned_role = 'mentor' THEN 'pending'
+        ELSE 'approved'
+    END;
+
+    INSERT INTO public.profiles (id, email, full_name, role, avatar_url, verification_status)
     VALUES (
         NEW.id,
         NEW.email,
         COALESCE(NEW.raw_user_meta_data->>'full_name', split_part(NEW.email, '@', 1)),
-        COALESCE(NEW.raw_user_meta_data->>'role', 'student'),
-        COALESCE(NEW.raw_user_meta_data->>'avatar_url', NEW.raw_user_meta_data->>'picture', NULL)
+        assigned_role,
+        COALESCE(NEW.raw_user_meta_data->>'avatar_url', NEW.raw_user_meta_data->>'picture', NULL),
+        assigned_status
     )
     ON CONFLICT (id) DO NOTHING;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
@@ -319,20 +337,77 @@ CREATE TABLE IF NOT EXISTS public.pricing_plans (
 -- ============================================================================
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.roadmaps ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.roadmap_nodes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.daily_missions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.mission_tasks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.student_projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.hackathons ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.mentorship_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.colleges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.weekly_reviews ENABLE ROW LEVEL SECURITY;
 
--- Allow users to view & edit their own profile
+-- Profiles: users can view/update only their own row and cannot self-escalate role or verification_status
 DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
-CREATE POLICY "Users can view own profile" ON public.profiles FOR SELECT USING (true);
+CREATE POLICY "Users can view own profile" ON public.profiles
+    FOR SELECT USING (auth.uid() = id);
 
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
-CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
+CREATE POLICY "Users can update own profile" ON public.profiles
+    FOR UPDATE USING (auth.uid() = id)
+    WITH CHECK (
+        auth.uid() = id
+        AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+        AND verification_status = (SELECT p.verification_status FROM public.profiles p WHERE p.id = auth.uid())
+    );
 
 DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
-CREATE POLICY "Users can insert own profile" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id);
+CREATE POLICY "Users can insert own profile" ON public.profiles
+    FOR INSERT WITH CHECK (auth.uid() = id AND role IN ('student', 'mentor'));
+
+-- Non-PII public view for /u/:username portfolios
+CREATE OR REPLACE VIEW public.public_profiles AS
+SELECT id, full_name, avatar_url, college_name, degree, year_of_study, target_goal, field_of_interest, github_username, portfolio_url, skills_completed, total_points, streak_days, created_at
+FROM public.profiles;
+GRANT SELECT ON public.public_profiles TO anon, authenticated;
+
+-- Child & workflow tables RLS policies
+DROP POLICY IF EXISTS "Users can manage own roadmap nodes" ON public.roadmap_nodes;
+CREATE POLICY "Users can manage own roadmap nodes" ON public.roadmap_nodes
+    FOR ALL USING (EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid()))
+    WITH CHECK (EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid()));
+
+DROP POLICY IF EXISTS "Users can manage own mission tasks" ON public.mission_tasks;
+CREATE POLICY "Users can manage own mission tasks" ON public.mission_tasks
+    FOR ALL USING (EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid()))
+    WITH CHECK (EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid()));
+
+DROP POLICY IF EXISTS "Public catalog or owner hackathons read" ON public.hackathons;
+CREATE POLICY "Public catalog or owner hackathons read" ON public.hackathons
+    FOR SELECT USING (user_id IS NULL OR auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can manage own hackathons" ON public.hackathons;
+CREATE POLICY "Users can manage own hackathons" ON public.hackathons
+    FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "Students and mentors view own requests" ON public.mentorship_requests;
+CREATE POLICY "Students and mentors view own requests" ON public.mentorship_requests
+    FOR SELECT USING (
+        auth.uid() = student_id
+        OR EXISTS (SELECT 1 FROM public.mentors m WHERE m.id = mentorship_requests.mentor_id AND m.user_id = auth.uid())
+    );
+DROP POLICY IF EXISTS "Students can create own requests" ON public.mentorship_requests;
+CREATE POLICY "Students can create own requests" ON public.mentorship_requests
+    FOR INSERT WITH CHECK (auth.uid() = student_id);
+DROP POLICY IF EXISTS "Students and assigned mentors update requests" ON public.mentorship_requests;
+CREATE POLICY "Students and assigned mentors update requests" ON public.mentorship_requests
+    FOR UPDATE USING (
+        auth.uid() = student_id
+        OR EXISTS (SELECT 1 FROM public.mentors m WHERE m.id = mentorship_requests.mentor_id AND m.user_id = auth.uid())
+    );
+
+DROP POLICY IF EXISTS "Authenticated read colleges" ON public.colleges;
+CREATE POLICY "Authenticated read colleges" ON public.colleges
+    FOR SELECT USING (auth.role() = 'authenticated');
 
 -- Allow public read of lessons, problems, projects, mentors, pricing
 ALTER TABLE public.lessons ENABLE ROW LEVEL SECURITY;

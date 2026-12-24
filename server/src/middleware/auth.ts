@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { User, IUser } from '../models/User';
@@ -14,7 +15,10 @@ export interface AuthRequest extends Request {
   user?: IUser;
 }
 
-export const JWT_SECRET = process.env.JWT_SECRET || 'rishabhlabs_super_secure_jwt_secret_2026';
+if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
+  console.warn('[Security Warning] JWT_SECRET is not configured in production environment. Using an ephemeral runtime key; set JWT_SECRET in env immediately.');
+}
+export const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(48).toString('hex');
 
 export const generateToken = (userId: string, role: string, email?: string) => {
   return jwt.sign({ id: userId, role, email: email ? email.toLowerCase() : undefined }, JWT_SECRET, { expiresIn: '30d' });
@@ -140,7 +144,7 @@ export const requireAuth = async (req: AuthRequest, res: Response, next: NextFun
             .eq('id', sbUser.id)
             .maybeSingle();
 
-          const effectiveRole = sbProfile?.role || sbUser.user_metadata?.role || 'student';
+          const effectiveRole = sbProfile?.role || 'student';
           const isAdmin = effectiveRole === 'super_admin' || effectiveRole === 'admin';
           const metaAvatar = sbUser.user_metadata?.avatar_url || sbUser.user_metadata?.picture;
           const rawAvatar = sbProfile?.avatar_url || metaAvatar || '';
@@ -211,34 +215,7 @@ export const requireAuth = async (req: AuthRequest, res: Response, next: NextFun
       }
     }
 
-    // 3. Fallback: decode Supabase JWT directly if network or service role had a temporary hiccup
-    try {
-      const decoded = jwt.decode(token) as any;
-      if (decoded && decoded.email && (!decoded.exp || decoded.exp * 1000 > Date.now())) {
-        const userEmail = String(decoded.email).toLowerCase().trim();
-        let user = null;
-        if (mongoose.connection.readyState === 1) {
-          user = await User.findOne({ email: userEmail });
-        }
-        const role = decoded.role || decoded.user_metadata?.role || 'student';
-        const isAdmin = role === 'super_admin' || role === 'admin';
-        if (user) {
-          req.user = user;
-          return next();
-        }
-        req.user = {
-          _id: (decoded.sub || decoded.id) as any,
-          id: decoded.sub || decoded.id,
-          name: decoded.user_metadata?.full_name || userEmail.split('@')[0],
-          email: userEmail,
-          role,
-          avatar: decoded.user_metadata?.avatar_url || decoded.user_metadata?.picture || '',
-          isOnboarded: isAdmin ? true : false,
-        } as any;
-        return next();
-      }
-    } catch {}
-
+    // Unverified jwt.decode() fallback removed: tokens MUST pass cryptographic verification via JWT_SECRET or Supabase auth.getUser().
     return res.status(401).json({ message: 'Invalid or expired authentication token.' });
   } catch (err: any) {
     return res.status(401).json({ message: 'Authentication failed.' });

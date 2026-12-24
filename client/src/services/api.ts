@@ -1,3 +1,5 @@
+import { supabase, isSupabaseConfigured } from './supabase';
+
 const API_BASE = '/api';
 
 interface CacheEntry<T> {
@@ -200,7 +202,6 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
         } else if (!endpoint.includes('/auth/')) {
           // For auxiliary endpoints (missions, roadmap, etc.), attempt a silent Supabase token refresh and retry once
           try {
-            const { supabase, isSupabaseConfigured } = await import('./supabase');
             if (isSupabaseConfigured) {
               const { data: refreshData } = await supabase.auth.refreshSession();
               if (refreshData?.session?.access_token) {

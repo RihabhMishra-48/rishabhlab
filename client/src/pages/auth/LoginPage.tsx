@@ -36,7 +36,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ defaultPortal }) => {
     if (user) {
       if (portal === 'admin') {
         // Only route to admin if the user specifically chose the admin portal and has permissions
-        if (user.role === 'super_admin' || user.role === 'admin' || user.email?.toLowerCase() === 'mishrarishabh2006@gmail.com') {
+        if (user.role === 'super_admin' || user.role === 'admin') {
           navigate('/admin', { replace: true });
         } else {
           navigate(user.isOnboarded ? '/dashboard' : '/onboarding', { replace: true });
@@ -242,7 +242,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ defaultPortal }) => {
             className={`flex-1 py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               loginMethod === 'password'
                 ? 'bg-white dark:bg-neutral-800 text-neutral-950 dark:text-white shadow-xs'
-                : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
             }`}
           >
             <Key className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ defaultPortal }) => {
             className={`flex-1 py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               loginMethod === 'otp'
                 ? 'bg-white dark:bg-neutral-800 text-neutral-950 dark:text-white shadow-xs'
-                : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
             }`}
           >
             <Mail className="w-3.5 h-3.5" />
@@ -327,7 +327,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ defaultPortal }) => {
                     <div className="w-full border-t border-neutral-200 dark:border-neutral-800"></div>
                   </div>
                   <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider">
-                    <span className="bg-white dark:bg-[#212121] px-2 text-neutral-400">or</span>
+                    <span className="bg-white dark:bg-[#212121] px-2 text-neutral-600 dark:text-neutral-300">or</span>
                   </div>
                 </div>
 

@@ -30,7 +30,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   buttonClassName = '',
   menuClassName = '',
   placeholder = 'Select option',
-  ariaLabel = 'Select option',
+  ariaLabel,
   disabled = false,
   align = 'left',
   size = 'md',
@@ -72,9 +72,9 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   };
 
   const sizeClasses = {
-    sm: 'px-2.5 py-1 text-xs',
-    md: 'px-3 py-1.5 text-xs',
-    lg: 'px-3.5 py-2.5 text-sm',
+    sm: 'px-2.5 py-1.5 min-h-[36px] text-xs',
+    md: 'px-3 py-1.5 min-h-[38px] text-xs',
+    lg: 'px-3.5 py-2.5 min-h-[42px] text-sm',
   };
 
   const isFullWidth = className.includes('w-full');
@@ -91,7 +91,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel || undefined}
         className={`w-full inline-flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-[#1e1e22] border border-neutral-200 dark:border-neutral-700/80 text-neutral-900 dark:text-neutral-100 font-semibold transition-colors select-none focus:outline-hidden ${
           disabled
             ? 'opacity-50 cursor-not-allowed bg-neutral-100 dark:bg-neutral-800'

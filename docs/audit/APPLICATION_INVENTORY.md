@@ -1,0 +1,100 @@
+# Application Inventory
+
+- **Name**: `rishabhlabs`
+- **Discovered At**: 2026-12-23T10:00:59.198Z
+- **React**: `^18.3.1`
+- **Vite**: `^5.3.4`
+- **TypeScript**: `^5.5.3`
+- **Package Manager**: `npm`
+- **Client/Server Split**: Yes
+- **Git Repository Initialized**: No
+- **Deployment Config**: `vercel.json`, `client/vercel.json`
+- **State Management**: React Context
+- **Styling**: Tailwind CSS (^3.4.7), Framer Motion (^11.3.19), Lucide Icons (^0.416.0)
+
+## Environment Variable Names (Values Never Read)
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `APP_URL`
+- `CODE_EXECUTION_TIMEOUT_MS`
+- `GEMINI_API_KEY`
+- `GMAIL_APP_PASSWORD`
+- `GMAIL_USER`
+- `HACKATHON_CRON_SCHEDULE`
+- `JWT_SECRET`
+- `LOG_LEVEL`
+- `NODE_ENV`
+- `PORT`
+- `PYCODE_API_KEY`
+- `PYCODE_BASE_URL`
+- `RESEND_API_KEY`
+- `RESEND_FROM`
+- `SCRAPER_IDLE_TIMEOUT_MS`
+- `SCRAPER_MAX_ITEMS`
+- `SCRAPER_NAV_TIMEOUT_MS`
+- `SMTP_FROM`
+- `SMTP_HOST`
+- `SMTP_PASS`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_URL`
+- `TEST_ADMIN_EMAIL`
+- `TEST_ADMIN_PASSWORD`
+- `VERCEL`
+- `VITE_API_BASE_URL`
+- `VITE_APP_URL`
+- `VITE_PYCODE_API_KEY`
+- `VITE_PYCODE_BASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_SUPABASE_URL`
+
+## Client Dependencies (21)
+- `@monaco-editor/react`: `^4.6.0`
+- `@supabase/supabase-js`: `^2.109.0`
+- `canvas-confetti`: `^1.9.3`
+- `clsx`: `^2.1.1`
+- `dompurify`: `^3.5.2`
+- `framer-motion`: `^11.3.19`
+- `lucide-react`: `^0.416.0`
+- `react`: `^18.3.1`
+- `react-dom`: `^18.3.1`
+- `react-router-dom`: `^6.25.1`
+- `tailwind-merge`: `^2.4.0`
+- `@types/canvas-confetti`: `^1.9.0`
+- `@types/dompurify`: `^3.0.5`
+- `@types/react`: `^18.3.3`
+- `@types/react-dom`: `^18.3.0`
+- `@vitejs/plugin-react`: `^4.3.1`
+- `autoprefixer`: `^10.4.19`
+- `postcss`: `^8.4.40`
+- `tailwindcss`: `^3.4.7`
+- `typescript`: `^5.5.3`
+- `vite`: `^5.3.4`
+
+## Server Dependencies (24)
+- `@google/genai`: `^2.25.0`
+- `@supabase/supabase-js`: `^2.109.0`
+- `bcryptjs`: `^2.4.3`
+- `cors`: `^2.8.5`
+- `dotenv`: `^16.4.5`
+- `express`: `^4.19.2`
+- `jsonwebtoken`: `^9.0.2`
+- `mongoose`: `^9.13.6`
+- `node-cron`: `^4.6.0`
+- `nodemailer`: `^10.2.1`
+- `playwright`: `^1.64.1`
+- `resend`: `^6.35.0`
+- `winston`: `^3.19.0`
+- `ws`: `^8.22.0`
+- `@types/bcryptjs`: `^2.4.6`
+- `@types/cors`: `^2.8.17`
+- `@types/express`: `^4.17.21`
+- `@types/jsonwebtoken`: `^9.0.6`
+- `@types/node`: `^20.14.10`
+- `@types/node-cron`: `^3.0.11`
+- `@types/nodemailer`: `^8.0.2`
+- `@types/ws`: `^8.18.2`
+- `tsx`: `^4.16.2`
+- `typescript`: `^5.5.3`

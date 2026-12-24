@@ -3,7 +3,7 @@ import { Router, Request, Response } from 'express';
 const router = Router();
 
 const PYCODE_BASE_URL = process.env.PYCODE_BASE_URL || 'https://pycode-student.vercel.app';
-const PYCODE_API_KEY = process.env.PYCODE_API_KEY || process.env.VITE_PYCODE_API_KEY || 'pycode_mentor_live_8f3d1b9a2c7e456';
+const PYCODE_API_KEY = (process.env.PYCODE_API_KEY || '').trim();
 
 import fs from 'fs';
 import path from 'path';

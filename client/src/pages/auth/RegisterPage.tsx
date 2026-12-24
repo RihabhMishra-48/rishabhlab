@@ -274,7 +274,7 @@ export const RegisterPage: React.FC = () => {
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                College / University <span className="text-neutral-400 font-normal">(Optional)</span>
+                College / University <span className="text-neutral-600 dark:text-neutral-400 font-normal">(Optional)</span>
               </label>
               <input
                 type="text"
@@ -312,7 +312,7 @@ export const RegisterPage: React.FC = () => {
                 <div className="w-full border-t border-neutral-200 dark:border-neutral-800"></div>
               </div>
               <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider">
-                <span className="bg-white dark:bg-[#212121] px-2 text-neutral-400">or</span>
+                <span className="bg-white dark:bg-[#212121] px-2 text-neutral-600 dark:text-neutral-300">or</span>
               </div>
             </div>
 

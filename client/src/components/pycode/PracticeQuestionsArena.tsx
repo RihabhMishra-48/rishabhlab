@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import DOMPurify from 'dompurify';
 import { pycodeService } from '../../services/pycodeService';
 import { pycodeCache } from '../../services/pycodeCache';
 import { PracticeQuestion, QuestionCategory } from '../../types/pycode';
@@ -23,10 +24,12 @@ interface QuestionReviewModalProps {
 
 const cleanPyCodeHtml = (html: string): string => {
   if (!html) return '';
-  return html
-    // Escape isolated comparison markers that might trip up HTML parsers
-    .replace(/<(\d+)/g, '&lt;$1')
-    .trim();
+  const escaped = html.replace(/<(\d+)/g, '&lt;$1').trim();
+  return DOMPurify.sanitize(escaped, {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'style', 'form', 'input'],
+    FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'style'],
+  });
 };
 
 export const QuestionReviewModal: React.FC<QuestionReviewModalProps> = ({ question, onClose }) => {
@@ -233,6 +236,12 @@ export const PracticeQuestionsArena: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 25;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, selectedDifficulty, searchQuery]);
 
   // Review Modal state
   const [reviewingQuestion, setReviewingQuestion] = useState<PracticeQuestion | null>(null);
@@ -304,6 +313,9 @@ export const PracticeQuestionsArena: React.FC = () => {
   }, [allPyCodeQuestions, selectedCategory, selectedDifficulty, searchQuery]);
 
   const totalProblemCount = categories.reduce((acc, c) => acc + (c.total_questions || 0), 0) || allPyCodeQuestions.length || 280;
+  const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const pagedQuestions = filteredQuestions.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
     <div className="space-y-6">
@@ -420,14 +432,14 @@ export const PracticeQuestionsArena: React.FC = () => {
         ) : filteredQuestions.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <Code2 className="w-10 h-10 text-neutral-400 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-neutral-900 dark:text-white">No questions found</h3>
+            <h2 className="text-sm font-bold text-neutral-900 dark:text-white">No questions found</h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm mx-auto leading-relaxed">
               Try adjusting your search query or selecting a different category from the filter tabs above.
             </p>
           </div>
         ) : (
           <div className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
-            {filteredQuestions.map((question) => {
+            {pagedQuestions.map((question) => {
               const sandboxUrl =
                 question.start_url ||
                 question.practice_url ||
@@ -451,10 +463,10 @@ export const PracticeQuestionsArena: React.FC = () => {
 
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                        <h2 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
                           {question.title}
-                        </h3>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold uppercase tracking-wider bg-[#D4704B]/10 text-[#D4704B] border border-[#D4704B]/20">
+                        </h2>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold uppercase tracking-wider bg-[#D4704B]/10 text-[#9A3412] dark:text-[#FDBA74] border border-[#D4704B]/20">
                           PYCODE
                         </span>
                       </div>
@@ -476,20 +488,21 @@ export const PracticeQuestionsArena: React.FC = () => {
                     <span
                       className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border shrink-0 capitalize ${
                         isEasy
-                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+                          ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30'
                           : isMedium
-                          ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25'
-                          : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25'
+                          ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
+                          : 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30'
                       }`}
                     >
                       {question.difficulty}
                     </span>
 
                     <button
+                      type="button"
                       onClick={() => setReviewingQuestion(question)}
-                      className="px-3 py-1.5 rounded-xl text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="min-h-[36px] px-3 py-2 rounded-xl text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5 text-neutral-400" />
+                      <Eye className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
                       <span className="hidden md:inline">Review Problem</span>
                       <span className="md:hidden">Review</span>
                     </button>
@@ -498,7 +511,7 @@ export const PracticeQuestionsArena: React.FC = () => {
                       href={sandboxUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white flex items-center gap-1.5 shadow-2xs transition-colors shrink-0 cursor-pointer"
+                      className="min-h-[36px] px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white flex items-center gap-1.5 shadow-2xs transition-colors shrink-0 cursor-pointer"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       <span>Start in Sandbox</span>
@@ -508,6 +521,31 @@ export const PracticeQuestionsArena: React.FC = () => {
                 </div>
               );
             })}
+            {totalPages > 1 && (
+              <div className="p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-50/50 dark:bg-[#17171a]">
+                <span>
+                  Page <strong className="text-neutral-900 dark:text-white">{safePage}</strong> of <strong className="text-neutral-900 dark:text-white">{totalPages}</strong> ({filteredQuestions.length} problems)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1e1e22] text-neutral-800 dark:text-neutral-200 font-semibold disabled:opacity-40 cursor-pointer transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1e1e22] text-neutral-800 dark:text-neutral-200 font-semibold disabled:opacity-40 cursor-pointer transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

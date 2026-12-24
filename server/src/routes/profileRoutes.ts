@@ -27,7 +27,7 @@ router.get('/', requireAuth, async (req: AuthRequest, res) => {
         if (!profile) {
           profile = await StudentProfile.create({
             userId: user._id,
-            currentTrack: (user as any).targetGoal || 'Personalized Path',
+            targetGoal: (user as any).targetGoal || 'Personalized Path',
             level: 'Beginner',
             progressPercent: 0,
             streakDays: user.streakDays || 0,
@@ -36,7 +36,7 @@ router.get('/', requireAuth, async (req: AuthRequest, res) => {
             projectsCompleted: 0,
             totalProjects: 0,
             nextMilestone: 'Complete Day 1 Mission',
-          });
+          } as any);
         }
 
         const roadmap = await Roadmap.findOne({ userId: user._id });
@@ -117,14 +117,19 @@ router.get('/public/:username', async (req, res) => {
     let profile: any = null;
     let verifiedProjects: any[] = [];
 
-    // 1. Fetch live profile from Supabase
+    // 1. Fetch live non-PII public profile fields from Supabase
+    const safeUsername = String(username || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+    if (!safeUsername) {
+      return res.status(400).json({ message: 'Invalid username format' });
+    }
     if (supabase) {
       try {
-        const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(username);
-        const query = supabase.from('profiles').select('*');
+        const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(safeUsername);
+        const publicCols = 'id, full_name, college_name, degree, year_of_study, avatar_url, bio, github_username, role, target_goal, field_of_interest, streak_days, total_points';
+        const query = supabase.from('profiles').select(publicCols);
         const { data: sbProf } = isUUID
-          ? await query.eq('id', username).maybeSingle()
-          : await query.or(`email.ilike.${username}%,full_name.ilike.%${username.replace(/-/g, ' ')}%`).maybeSingle();
+          ? await query.eq('id', safeUsername).maybeSingle()
+          : await query.eq('github_username', safeUsername).maybeSingle();
 
         if (sbProf) {
           user = {

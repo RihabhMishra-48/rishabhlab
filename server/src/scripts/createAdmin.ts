@@ -11,8 +11,12 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 async function createAdmin() {
   const args = process.argv.slice(2);
-  const email = (args[0] || process.env.ADMIN_EMAIL || 'admin@rishabhlabs.com').trim().toLowerCase();
-  const password = args[1] || process.env.ADMIN_PASSWORD || 'Admin@123';
+  const email = (args[0] || process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = args[1] || process.env.ADMIN_PASSWORD || '';
+  if (!email || !password) {
+    console.error('Usage: ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run create-admin (no hardcoded default credentials allowed).');
+    process.exit(1);
+  }
   const name = args[2] || 'Super Administrator';
   const role = (args[3] || 'super_admin') as any;
 

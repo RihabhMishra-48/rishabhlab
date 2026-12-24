@@ -89,9 +89,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const localGoal = localStorage.getItem(userGoalKey) || localStorage.getItem('rishabhlabs_goal') || undefined;
 
           if (profile) {
-            const isMishraSuperAdmin = session.user.email?.toLowerCase() === 'mishrarishabh2006@gmail.com';
-            const role = isMishraSuperAdmin ? 'super_admin' : (profile.role || 'student');
-            const isAdmin = role === 'super_admin' || role === 'admin' || isMishraSuperAdmin;
+            const role = profile.role || 'student';
+            const isAdmin = role === 'super_admin' || role === 'admin';
             const goal = profile.field_of_interest || profile.target_goal || localGoal;
             // Admins, mentors, and college admins are never blocked by onboarding
             const isUserOnboarded = isAdmin || role === 'mentor' || role === 'college_admin' ? true : Boolean(profile.is_onboarded || localOnboarded);
@@ -104,13 +103,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               localStorage.setItem(`rishabhlabs_avatar_${effectiveEmail}`, userAvatar);
             }
 
-            // Auto-heal avatar_url and is_onboarded in profiles
+            // Auto-heal avatar_url in profiles (never escalate role from client)
             if (metaAvatar && (!profile.avatar_url || isStockAvatar)) {
               supabase.from('profiles').update({ avatar_url: metaAvatar }).eq('id', profile.id).then(() => {}, () => {});
             }
-            if (isMishraSuperAdmin && profile.role !== 'super_admin') {
-              supabase.from('profiles').update({ role: 'super_admin', is_onboarded: true }).eq('id', profile.id).then(() => {}, () => {});
-            } else if (isAdmin && !profile.is_onboarded) {
+            if (isAdmin && !profile.is_onboarded) {
               supabase.from('profiles').update({ is_onboarded: true }).eq('id', profile.id).then(() => {}, () => {});
             }
 
@@ -136,9 +133,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             });
           } else {
             const metaAvatar = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture || '';
-            const isMishraSuperAdmin = session.user.email?.toLowerCase() === 'mishrarishabh2006@gmail.com';
-            const userRole = isMishraSuperAdmin ? 'super_admin' : (session.user.user_metadata?.role || 'student');
-            const isAdmin = userRole === 'super_admin' || userRole === 'admin' || isMishraSuperAdmin;
+            const userRole = 'student';
+            const isAdmin = false;
             setUser({
               id: session.user.id,
               name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
@@ -165,9 +161,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             if (window.location.hash) {
               window.history.replaceState(null, '', window.location.pathname);
             }
-            const isMishraSuperAdmin = session.user.email?.toLowerCase() === 'mishrarishabh2006@gmail.com';
-            const activeRole = isMishraSuperAdmin ? 'super_admin' : (profile?.role || session.user.user_metadata?.role || 'student');
-            const isAdmin = activeRole === 'super_admin' || activeRole === 'admin' || isMishraSuperAdmin;
+            const activeRole = profile?.role || 'student';
+            const isAdmin = activeRole === 'super_admin' || activeRole === 'admin';
             const isUserOnboarded = isAdmin || activeRole === 'mentor' || activeRole === 'college_admin'
               ? true
               : (profile ? Boolean(profile.is_onboarded || localOnboarded) : localOnboarded);
@@ -361,10 +356,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
             if (profile) {
               const cleanUserEmail = (profile.email || session.user.email || '').toLowerCase();
-              let role = profile.role || 'student';
-              if (cleanUserEmail === 'mishrarishabh2006@gmail.com') {
-                role = 'super_admin';
-              }
+              const role = profile.role || 'student';
               const isAdmin = role === 'super_admin' || role === 'admin';
               const goal = profile.field_of_interest || profile.target_goal || localGoal;
               const isUserOnboarded = isAdmin || role === 'mentor' || role === 'college_admin'
@@ -410,11 +402,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               if (metaAvatar && cleanUserEmail) {
                 localStorage.setItem(`rishabhlabs_avatar_${cleanUserEmail}`, metaAvatar);
               }
-              let userRole = session.user.user_metadata?.role || 'student';
-              if (cleanUserEmail === 'mishrarishabh2006@gmail.com') {
-                userRole = 'super_admin';
-              }
-              const isAdmin = userRole === 'super_admin' || userRole === 'admin';
+              const userRole = 'student';
+              const isAdmin = false;
               setUser({
                 id: session.user.id,
                 name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',

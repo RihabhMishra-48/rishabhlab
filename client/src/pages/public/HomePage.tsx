@@ -39,7 +39,7 @@ export const HomePage: React.FC = () => {
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
               Stop asking <br className="hidden sm:inline" />
-              <span className="text-neutral-400 dark:text-neutral-500">“What should I learn?”</span> <br />
+              <span className="text-neutral-600 dark:text-neutral-300">“What should I learn?”</span> <br />
               Start knowing what to do next.
             </h1>
 
@@ -125,7 +125,7 @@ export const HomePage: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3">
                 <Compass className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold text-neutral-900 dark:text-white">AI Roadmaps</h3>
+              <h2 className="text-xs font-bold text-neutral-900 dark:text-white">AI Roadmaps</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Personalized for you</p>
             </Link>
 
@@ -136,7 +136,7 @@ export const HomePage: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold text-neutral-900 dark:text-white">Daily Missions</h3>
+              <h2 className="text-xs font-bold text-neutral-900 dark:text-white">Daily Missions</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">What to do today</p>
             </Link>
 
@@ -147,7 +147,7 @@ export const HomePage: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-3">
                 <FolderGit2 className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold text-neutral-900 dark:text-white">Projects</h3>
+              <h2 className="text-xs font-bold text-neutral-900 dark:text-white">Projects</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Build real skills</p>
             </Link>
 
@@ -158,7 +158,7 @@ export const HomePage: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-3">
                 <Trophy className="w-4 h-4" />
               </div>
-              <h3 className="text-xs font-bold text-neutral-900 dark:text-white">Hackathon Mode</h3>
+              <h2 className="text-xs font-bold text-neutral-900 dark:text-white">Hackathon Mode</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Prepare & participate</p>
             </Link>
 
@@ -169,7 +169,7 @@ export const HomePage: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 p-1.5 flex items-center justify-center mb-3">
                 <img src="/graphics/mentorship.png" alt="Mentorship" className="w-full h-full object-contain dark:invert" />
               </div>
-              <h3 className="text-xs font-bold text-neutral-900 dark:text-white">Mentorship</h3>
+              <h2 className="text-xs font-bold text-neutral-900 dark:text-white">Mentorship</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Get help from experts</p>
             </Link>
           </div>
@@ -238,7 +238,7 @@ export const HomePage: React.FC = () => {
           <div className="p-8 sm:p-12 rounded-3xl bg-neutral-950 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center sm:text-left">
               <h3 className="text-2xl font-bold">Ready to know what to do next?</h3>
-              <p className="text-sm text-neutral-400">Complete the 2-minute diagnostic to receive your custom 90-day execution track.</p>
+              <p className="text-sm text-neutral-300">Complete the 2-minute diagnostic to receive your custom 90-day execution track.</p>
             </div>
             <Link
               to={user ? (user.isOnboarded ? "/dashboard" : "/onboarding") : "/onboarding"}

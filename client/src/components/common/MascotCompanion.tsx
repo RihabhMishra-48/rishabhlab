@@ -392,17 +392,19 @@ export const MascotCompanion: React.FC = () => {
             className="mb-2 max-w-[260px] p-2.5 rounded-2xl bg-white dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-800 shadow-xl text-neutral-800 dark:text-neutral-200 relative animate-in fade-in duration-200 cursor-pointer select-none"
           >
             <button
+              type="button"
+              aria-label="Dismiss daily tasks tip"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowSpeechBubble(false);
               }}
-              className="absolute top-1.5 right-1.5 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 p-0.5 rounded-full"
+              className="absolute top-0.5 right-0.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-full"
               title="Dismiss"
             >
-              <X className="w-3 h-3" />
+              <X className="w-3.5 h-3.5" />
             </button>
-            <div className="pr-3">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold text-orange-500 dark:text-orange-400 mb-0.5 font-mono">
+            <div className="pr-7">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold text-orange-700 dark:text-orange-400 mb-0.5 font-mono">
                 <Zap className="w-3 h-3 fill-current" />
                 <span>{completedCount}/{totalTasks} TASKS DONE ({progressPercent}%)</span>
               </div>
@@ -434,11 +436,13 @@ export const MascotCompanion: React.FC = () => {
 
           {/* Streak Flame Badge */}
           <button
+            type="button"
+            aria-label={`Current streak: ${streakDays} days. Open daily tasks`}
             onClick={(e) => {
               e.stopPropagation();
               setIsOpen(true);
             }}
-            className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-mono font-bold text-[10px] shadow-md border-2 border-white dark:border-neutral-900 cursor-pointer transition-colors whitespace-nowrap"
+            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-0.5 min-w-[40px] min-h-[32px] px-2.5 py-1 rounded-full bg-orange-700 hover:bg-orange-800 text-white font-mono font-bold text-[10px] shadow-md border-2 border-white dark:border-neutral-900 cursor-pointer transition-colors whitespace-nowrap"
             title="Click to view today's tasks & personal progress"
           >
             <Flame className="w-3 h-3 fill-current" />

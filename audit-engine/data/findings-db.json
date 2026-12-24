@@ -1,0 +1,2637 @@
+{
+  "version": "2.0.0",
+  "projects": [
+    {
+      "id": "proj-mxzypwmr-6f5c4f",
+      "name": "rishabhlab-main",
+      "repoPath": "/Users/aniket/CODE/rishabh/rishabhlab-main",
+      "framework": "React + Vite + TypeScript + Supabase",
+      "testAccounts": [],
+      "viewports": [
+        {
+          "width": 375,
+          "height": 812,
+          "name": "mobile-sm"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "name": "mobile-lg"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "name": "tablet"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "name": "tablet-landscape"
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "name": "laptop"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "name": "desktop"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "name": "desktop-xl"
+        }
+      ],
+      "createdAt": "2026-12-23T10:00:58.995Z",
+      "updatedAt": "2026-12-23T10:01:57.095Z"
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "ad8de42e86254b13",
+      "category": "Application Security",
+      "subcategory": "Cross-Site Scripting (XSS)",
+      "title": "dangerouslySetInnerHTML used in PracticeQuestionsArena.tsx",
+      "severity": "P3",
+      "confidence": "Needs manual verification",
+      "sourceTool": "builtin-static-security-scanner",
+      "specialist": "AGENT 4: SECURITY AUDITOR",
+      "affectedFile": "client/src/components/pycode/PracticeQuestionsArena.tsx",
+      "lineNumber": 143,
+      "evidence": "Line 143: dangerouslySetInnerHTML={{ __html: cleanPyCodeHtml(question.description) }} (sanitizer detected in file: true)",
+      "screenshots": [],
+      "reproductionInstructions": "Trace the data source passed into dangerouslySetInnerHTML at client/src/components/pycode/PracticeQuestionsArena.tsx:143.",
+      "expectedBehavior": "HTML strings must be rendered via safe React JSX/markdown parser or sanitized with DOMPurify.",
+      "actualBehavior": "Raw HTML injected directly into the DOM (verify sanitizer covers all inputs).",
+      "rootCause": "Rich content rendered via dangerouslySetInnerHTML instead of structured React nodes.",
+      "recommendedFix": "Sanitize input with DOMPurify before rendering or replace with a safe React markdown component.",
+      "regressionTest": "Pass an HTML payload containing <img src=x onerror=alert(1)> and assert script never executes.",
+      "id": "FND-mxzypxx8-f970a7",
+      "approvalStatus": "PENDING",
+      "verificationStatus": "NEEDS_MANUAL_REVIEW",
+      "occurrences": 1,
+      "firstSeenRunId": "run-mxzypwms-b90ac3",
+      "lastSeenRunId": "run-mxzypwms-b90ac3",
+      "createdAt": "2026-12-23T10:01:00.668Z",
+      "updatedAt": "2026-12-23T10:01:00.668Z"
+    },
+    {
+      "fingerprint": "780d942f56da9a84",
+      "category": "Code Quality & Dependencies",
+      "subcategory": "Dependency Vulnerabilities",
+      "title": "npm audit found 4 vulnerable package(s) in client/ (1 critical, 1 high, 2 moderate)",
+      "severity": "P0",
+      "confidence": "Confirmed",
+      "sourceTool": "npm-audit",
+      "specialist": "AGENT 4: SECURITY AUDITOR",
+      "affectedFile": "client/package.json",
+      "evidence": "npm audit --json in client/ reported: critical=1, high=1, moderate=2, low=0. Sample packages: esbuild, react-router, react-router-dom, vite.",
+      "screenshots": [],
+      "reproductionInstructions": "Run `npm audit --prefix client` to inspect advisories and remediation paths.",
+      "expectedBehavior": "Zero critical or high dependency vulnerabilities in production dependencies.",
+      "actualBehavior": "4 vulnerabilities reported by npm audit.",
+      "rootCause": "Outdated transitive or direct npm packages.",
+      "recommendedFix": "Review `npm audit --prefix client` and upgrade affected packages carefully (major upgrades require explicit human approval).",
+      "regressionTest": "Re-run `npm audit --prefix client --omit=dev` and verify critical/high count is 0.",
+      "id": "FND-mxzypxx8-55ca86",
+      "approvalStatus": "PENDING",
+      "verificationStatus": "OPEN",
+      "occurrences": 1,
+      "firstSeenRunId": "run-mxzypwms-b90ac3",
+      "lastSeenRunId": "run-mxzypwms-b90ac3",
+      "createdAt": "2026-12-23T10:01:00.668Z",
+      "updatedAt": "2026-12-23T10:01:00.668Z"
+    },
+    {
+      "fingerprint": "fe274af20ede360c",
+      "category": "Code Quality & Dependencies",
+      "subcategory": "Dependency Hygiene",
+      "title": "Legacy MongoDB/Mongoose dependencies still listed in server/package.json",
+      "severity": "P3",
+      "confidence": "Confirmed",
+      "sourceTool": "builtin-static-security-scanner",
+      "specialist": "AGENT 8: ARCHITECTURE AUDITOR",
+      "affectedFile": "server/package.json",
+      "evidence": "server/package.json includes mongoose (^9.13.6) and mongodb-memory-server (none) despite migrating to Supabase PostgreSQL.",
+      "screenshots": [],
+      "reproductionInstructions": "Check server/package.json and search server/src for mongoose imports.",
+      "expectedBehavior": "Remove unused database drivers to shrink install footprint and dependency attack surface.",
+      "actualBehavior": "MongoDB packages remain installed and trigger extra postinstall scripts / vulnerability surface.",
+      "rootCause": "Post-migration cleanup was not completed.",
+      "recommendedFix": "Confirm zero active runtime references to mongoose, then uninstall mongoose & mongodb-memory-server (dependency change requires review).",
+      "regressionTest": "Run `npm run build --prefix server` and verify /api/health passes without MongoDB packages.",
+      "id": "FND-mxzypxx8-89d364",
+      "approvalStatus": "PENDING",
+      "verificationStatus": "OPEN",
+      "occurrences": 1,
+      "firstSeenRunId": "run-mxzypwms-b90ac3",
+      "lastSeenRunId": "run-mxzypwms-b90ac3",
+      "createdAt": "2026-12-23T10:01:00.668Z",
+      "updatedAt": "2026-12-23T10:01:00.668Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-mxzypwms-b90ac3",
+      "projectId": "proj-mxzypwmr-6f5c4f",
+      "targetUrl": "http://127.0.0.1:4173",
+      "startedAt": "2026-12-23T10:00:59.153Z",
+      "status": "completed",
+      "specialists": [
+        {
+          "name": "AGENT 8: ARCHITECTURE AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 1,
+          "checksPassed": 1,
+          "checksFailed": 0,
+          "durationMs": 64,
+          "untestedAreas": []
+        },
+        {
+          "name": "AGENT 5: SUPABASE AUDITOR",
+          "status": "partial",
+          "findingsCount": 0,
+          "checksRun": 58,
+          "checksPassed": 58,
+          "checksFailed": 0,
+          "durationMs": 15,
+          "untestedAreas": [
+            "Live cross-user RLS verification (User A vs User B) requires dedicated staging test accounts & live Supabase credentials.",
+            "Supabase CLI `db lint` unavailable locally because `supabase` CLI is not installed on host.",
+            "Storage bucket policies require live Supabase project API inspection."
+          ]
+        },
+        {
+          "name": "AGENT 4: SECURITY AUDITOR",
+          "status": "partial",
+          "findingsCount": 3,
+          "checksRun": 5,
+          "checksPassed": 2,
+          "checksFailed": 3,
+          "durationMs": 1435,
+          "untestedAreas": [
+            "Semgrep CLI is not installed on host; built-in static security scanner & npm audit ran instead.",
+            "Gitleaks CLI is not installed on host; built-in static security scanner & npm audit ran instead.",
+            "Trivy CLI is not installed on host; built-in static security scanner & npm audit ran instead.",
+            "OWASP ZAP is not installed on host; built-in static security scanner & npm audit ran instead."
+          ]
+        },
+        {
+          "name": "AGENT 1: UI/UX AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 32,
+          "checksPassed": 32,
+          "checksFailed": 0,
+          "durationMs": 55893,
+          "untestedAreas": []
+        },
+        {
+          "name": "AGENT 2: RESPONSIVE DESIGN AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 32,
+          "checksPassed": 32,
+          "checksFailed": 0,
+          "durationMs": 55893,
+          "untestedAreas": []
+        },
+        {
+          "name": "AGENT 3: FUNCTIONAL QA AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 32,
+          "checksPassed": 32,
+          "checksFailed": 0,
+          "durationMs": 55893,
+          "untestedAreas": []
+        },
+        {
+          "name": "AGENT 6: PERFORMANCE AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 32,
+          "checksPassed": 32,
+          "checksFailed": 0,
+          "durationMs": 55893,
+          "untestedAreas": []
+        },
+        {
+          "name": "AGENT 7: ACCESSIBILITY AUDITOR",
+          "status": "completed",
+          "findingsCount": 0,
+          "checksRun": 32,
+          "checksPassed": 32,
+          "checksFailed": 0,
+          "durationMs": 55893,
+          "untestedAreas": []
+        }
+      ],
+      "tools": [
+        {
+          "name": "Playwright",
+          "command": "playwright",
+          "installed": true,
+          "version": "1.66.1",
+          "purpose": "Browser crawling, interactions, screenshots, console/network QA",
+          "status": "executed"
+        },
+        {
+          "name": "axe-core",
+          "command": "axe",
+          "installed": true,
+          "version": "4.14.1",
+          "purpose": "Automated WCAG 2.1 AA accessibility testing via @axe-core/playwright",
+          "status": "executed"
+        },
+        {
+          "name": "pixelmatch",
+          "command": "pixelmatch",
+          "installed": true,
+          "version": "6.0.0",
+          "purpose": "Pixel-diff visual regression comparisons",
+          "status": "executed"
+        },
+        {
+          "name": "Vitest",
+          "command": "vitest",
+          "installed": true,
+          "version": "2.1.9",
+          "purpose": "Unit, component, and regression testing",
+          "status": "available"
+        },
+        {
+          "name": "npm audit",
+          "command": "npm",
+          "installed": true,
+          "version": "11.17.0",
+          "purpose": "Dependency vulnerability checks",
+          "status": "executed"
+        },
+        {
+          "name": "Lighthouse",
+          "command": "lighthouse",
+          "installed": false,
+          "purpose": "Performance, Core Web Vitals, Accessibility, Best Practices, SEO",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "Lighthouse CI",
+          "command": "lhci",
+          "installed": false,
+          "purpose": "Performance regression tracking",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "Semgrep",
+          "command": "semgrep",
+          "installed": false,
+          "purpose": "Static source-code security & XSS/injection analysis",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "Gitleaks",
+          "command": "gitleaks",
+          "installed": false,
+          "purpose": "Git history & credential secret scanning",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "Trivy",
+          "command": "trivy",
+          "installed": false,
+          "purpose": "Dependency, config, and supply-chain vulnerability checks",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "OWASP ZAP",
+          "command": "zap.sh",
+          "installed": false,
+          "purpose": "Passive web security, HTTP headers, and cookie analysis",
+          "status": "unavailable",
+          "notes": "Not installed on host; built-in deterministic fallback checks will run where applicable."
+        },
+        {
+          "name": "Supabase CLI",
+          "command": "supabase",
+          "installed": false,
+          "purpose": "Local Supabase, RLS testing, migration analysis, DB lint",
+          "status": "unavailable",
+          "notes": "Static SQL/RLS analyzer executed; Supabase CLI not installed locally."
+        }
+      ],
+      "routesAudited": [
+        "/",
+        "/features",
+        "/pricing",
+        "/about",
+        "/login",
+        "/mentor/login",
+        "/college/login",
+        "/admin/login",
+        "/register",
+        "/onboarding",
+        "/python-hub",
+        "/practice/python",
+        "/dashboard",
+        "/roadmap"
+      ],
+      "untestedRoutes": [
+        "/u/:username (parameterized route requires real entity ID)",
+        "/learn/:track/:slug (parameterized route requires real entity ID)",
+        "/practice/:slug (parameterized route requires real entity ID)",
+        "/projects/:slug (parameterized route requires real entity ID)"
+      ],
+      "visualComparisons": [
+        {
+          "route": "/about",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/about__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/about__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/about__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/about__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/about__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/about__1440x900.png",
+          "diffPixels": 4192,
+          "totalPixels": 2152800,
+          "diffPercentage": 0.19,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/about",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/about__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/about__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/about__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/about__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/about__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/about__375x812.png",
+          "diffPixels": 3546,
+          "totalPixels": 778875,
+          "diffPercentage": 0.46,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/admin_login",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/admin_login__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/admin_login__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/admin_login__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/admin_login__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/admin_login__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/admin_login__1440x900.png",
+          "diffPixels": 181,
+          "totalPixels": 1296000,
+          "diffPercentage": 0.01,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/admin_login",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/admin_login__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/admin_login__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/admin_login__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/admin_login__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/admin_login__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/admin_login__375x812.png",
+          "diffPixels": 176,
+          "totalPixels": 304500,
+          "diffPercentage": 0.06,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/college_login",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/college_login__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/college_login__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/college_login__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/college_login__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/college_login__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/college_login__1440x900.png",
+          "diffPixels": 181,
+          "totalPixels": 1296000,
+          "diffPercentage": 0.01,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/college_login",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/college_login__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/college_login__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/college_login__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/college_login__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/college_login__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/college_login__375x812.png",
+          "diffPixels": 176,
+          "totalPixels": 304500,
+          "diffPercentage": 0.06,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/features",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/features__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/features__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/features__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/features__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/features__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/features__1440x900.png",
+          "diffPixels": 38593,
+          "totalPixels": 2093760,
+          "diffPercentage": 1.84,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/features",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/features__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/features__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/features__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/features__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/features__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/features__375x812.png",
+          "diffPixels": 47162,
+          "totalPixels": 1303500,
+          "diffPercentage": 3.62,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/home__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/home__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/home__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/home__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/home__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/home__1440x900.png",
+          "diffPixels": 17121,
+          "totalPixels": 2946240,
+          "diffPercentage": 0.58,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/home__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/home__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/home__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/home__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/home__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/home__375x812.png",
+          "diffPixels": 9641,
+          "totalPixels": 1290750,
+          "diffPercentage": 0.75,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/login",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/login__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/login__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/login__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/login__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/login__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/login__1440x900.png",
+          "diffPixels": 208,
+          "totalPixels": 1296000,
+          "diffPercentage": 0.02,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/login",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/login__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/login__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/login__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/login__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/login__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/login__375x812.png",
+          "diffPixels": 208,
+          "totalPixels": 304500,
+          "diffPercentage": 0.07,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/mentor_login",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/mentor_login__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/mentor_login__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/mentor_login__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/mentor_login__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/mentor_login__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/mentor_login__1440x900.png",
+          "diffPixels": 181,
+          "totalPixels": 1296000,
+          "diffPercentage": 0.01,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/mentor_login",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/mentor_login__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/mentor_login__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/mentor_login__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/mentor_login__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/mentor_login__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/mentor_login__375x812.png",
+          "diffPixels": 176,
+          "totalPixels": 304500,
+          "diffPercentage": 0.06,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/practice_python",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/practice_python__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/practice_python__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/practice_python__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/practice_python__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/practice_python__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/practice_python__1440x900.png",
+          "diffPixels": 74050,
+          "totalPixels": 1296000,
+          "diffPercentage": 5.71,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/practice_python",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/practice_python__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/practice_python__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/practice_python__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/practice_python__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/practice_python__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/practice_python__375x812.png",
+          "diffPixels": 38523,
+          "totalPixels": 304500,
+          "diffPercentage": 12.65,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/pricing",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/pricing__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/pricing__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/pricing__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/pricing__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/pricing__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/pricing__1440x900.png",
+          "diffPixels": 4941,
+          "totalPixels": 1958400,
+          "diffPercentage": 0.25,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/pricing",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/pricing__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/pricing__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/pricing__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/pricing__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/pricing__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/pricing__375x812.png",
+          "diffPixels": 4298,
+          "totalPixels": 922875,
+          "diffPercentage": 0.47,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/python-hub",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/python-hub__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/python-hub__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/python-hub__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/python-hub__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/python-hub__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/python-hub__1440x900.png",
+          "diffPixels": 74209,
+          "totalPixels": 1296000,
+          "diffPercentage": 5.73,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/python-hub",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/python-hub__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/python-hub__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/python-hub__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/python-hub__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/python-hub__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/python-hub__375x812.png",
+          "diffPixels": 38673,
+          "totalPixels": 304500,
+          "diffPercentage": 12.7,
+          "thresholdExceeded": true
+        },
+        {
+          "route": "/register",
+          "viewport": "1440x900",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/register__1440x900.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/register__1440x900.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/register__1440x900.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/register__1440x900.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/register__1440x900.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/register__1440x900.png",
+          "diffPixels": 117,
+          "totalPixels": 1296000,
+          "diffPercentage": 0.01,
+          "thresholdExceeded": false
+        },
+        {
+          "route": "/register",
+          "viewport": "375x812",
+          "baselinePath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/baseline/run-mxyhi2fa-0169d5/register__375x812.png",
+          "afterPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/after/run-mxzypwms-b90ac3/register__375x812.png",
+          "diffPath": "/Users/aniket/CODE/rishabh/rishabhlab-main/audit-engine/data/screenshots/diff/run-mxzypwms-b90ac3/register__375x812.png",
+          "baselineUrl": "/screenshots/baseline/run-mxyhi2fa-0169d5/register__375x812.png",
+          "afterUrl": "/screenshots/after/run-mxzypwms-b90ac3/register__375x812.png",
+          "diffUrl": "/screenshots/diff/run-mxzypwms-b90ac3/register__375x812.png",
+          "diffPixels": 122,
+          "totalPixels": 304500,
+          "diffPercentage": 0.04,
+          "thresholdExceeded": false
+        }
+      ],
+      "metrics": {
+        "totalChecks": 222,
+        "passedChecks": 219,
+        "failedChecks": 3,
+        "blockedChecks": 0,
+        "auditCoveragePct": 47,
+        "bundleSizeKb": 219.4,
+        "cssSizeKb": 117.8
+      },
+      "summary": {
+        "total": 3,
+        "bySeverity": {
+          "P0": 1,
+          "P1": 0,
+          "P2": 0,
+          "P3": 2,
+          "P4": 0
+        },
+        "byCategory": {
+          "Application Security": 1,
+          "Code Quality & Dependencies": 2
+        },
+        "byStatus": {
+          "NEEDS_MANUAL_REVIEW": 1,
+          "OPEN": 2
+        }
+      },
+      "log": [
+        "[2026-12-23T10:00:59.154Z] [DISCOVERY] [AGENT 8: ARCHITECTURE AUDITOR] Inspecting repository at /Users/aniket/CODE/rishabh/rishabhlab-main",
+        "[2026-12-23T10:00:59.218Z] [DISCOVERY] [AGENT 8: ARCHITECTURE AUDITOR] Wrote 5 inventory markdown files to docs/audit/",
+        "[2026-12-23T10:00:59.218Z] [SUPABASE_AUDIT] [AGENT 5: SUPABASE AUDITOR] Auditing 17 tables, 3 functions, and credential usage",
+        "[2026-12-23T10:00:59.233Z] [SECURITY_AUDIT] [AGENT 4: SECURITY AUDITOR] Running static security checks, secret redaction scan, npm audit, and passive header inspection",
+        "[2026-12-23T10:01:00.668Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Launching Playwright + axe-core against http://127.0.0.1:4173 (after)",
+        "[2026-12-23T10:01:00.773Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /",
+        "[2026-12-23T10:01:03.400Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /",
+        "[2026-12-23T10:01:03.403Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /",
+        "[2026-12-23T10:01:03.660Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /",
+        "[2026-12-23T10:01:05.183Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /features",
+        "[2026-12-23T10:01:07.592Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /features",
+        "[2026-12-23T10:01:07.594Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /features",
+        "[2026-12-23T10:01:07.818Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /features",
+        "[2026-12-23T10:01:09.418Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /pricing",
+        "[2026-12-23T10:01:11.900Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /pricing",
+        "[2026-12-23T10:01:11.902Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /pricing",
+        "[2026-12-23T10:01:12.126Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /pricing",
+        "[2026-12-23T10:01:13.693Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /about",
+        "[2026-12-23T10:01:16.057Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /about",
+        "[2026-12-23T10:01:16.058Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /about",
+        "[2026-12-23T10:01:16.283Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /about",
+        "[2026-12-23T10:01:17.852Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /login",
+        "[2026-12-23T10:01:20.265Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /login",
+        "[2026-12-23T10:01:20.267Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /login",
+        "[2026-12-23T10:01:20.471Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /login",
+        "[2026-12-23T10:01:21.985Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /mentor/login",
+        "[2026-12-23T10:01:24.383Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /mentor/login",
+        "[2026-12-23T10:01:24.384Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /mentor/login",
+        "[2026-12-23T10:01:24.595Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /mentor/login",
+        "[2026-12-23T10:01:26.074Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /college/login",
+        "[2026-12-23T10:01:28.482Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /college/login",
+        "[2026-12-23T10:01:28.483Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /college/login",
+        "[2026-12-23T10:01:28.686Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /college/login",
+        "[2026-12-23T10:01:30.192Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /admin/login",
+        "[2026-12-23T10:01:32.696Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /admin/login",
+        "[2026-12-23T10:01:32.698Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /admin/login",
+        "[2026-12-23T10:01:32.896Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /admin/login",
+        "[2026-12-23T10:01:34.408Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /register",
+        "[2026-12-23T10:01:36.732Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /register",
+        "[2026-12-23T10:01:36.734Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /register",
+        "[2026-12-23T10:01:36.944Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /register",
+        "[2026-12-23T10:01:38.460Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /onboarding",
+        "[2026-12-23T10:01:40.762Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /python-hub",
+        "[2026-12-23T10:01:43.519Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /python-hub",
+        "[2026-12-23T10:01:43.521Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /python-hub",
+        "[2026-12-23T10:01:43.832Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /python-hub",
+        "[2026-12-23T10:01:45.420Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /practice/python",
+        "[2026-12-23T10:01:47.768Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Running UI/UX, perf & SEO checks on /practice/python",
+        "[2026-12-23T10:01:47.769Z] [BROWSER_AUDIT] [AGENT 7: ACCESSIBILITY AUDITOR] Running axe-core WCAG scan on /practice/python",
+        "[2026-12-23T10:01:48.080Z] [BROWSER_AUDIT] [AGENT 2: RESPONSIVE DESIGN AUDITOR] Testing 7 responsive viewports on /practice/python",
+        "[2026-12-23T10:01:49.641Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /dashboard",
+        "[2026-12-23T10:01:52.078Z] [BROWSER_AUDIT] [AGENT 1: UI/UX AUDITOR] Auditing route /roadmap"
+      ],
+      "discovery": {
+        "discoveredAt": "2026-12-23T10:00:59.198Z",
+        "app": {
+          "name": "rishabhlabs",
+          "reactVersion": "^18.3.1",
+          "viteVersion": "^5.3.4",
+          "typescriptVersion": "^5.5.3",
+          "packageManager": "npm",
+          "hasClientServerSplit": true,
+          "hasGitRepo": false,
+          "clientDependencies": {
+            "@monaco-editor/react": "^4.6.0",
+            "@supabase/supabase-js": "^2.109.0",
+            "canvas-confetti": "^1.9.3",
+            "clsx": "^2.1.1",
+            "dompurify": "^3.5.2",
+            "framer-motion": "^11.3.19",
+            "lucide-react": "^0.416.0",
+            "react": "^18.3.1",
+            "react-dom": "^18.3.1",
+            "react-router-dom": "^6.25.1",
+            "tailwind-merge": "^2.4.0",
+            "@types/canvas-confetti": "^1.9.0",
+            "@types/dompurify": "^3.0.5",
+            "@types/react": "^18.3.3",
+            "@types/react-dom": "^18.3.0",
+            "@vitejs/plugin-react": "^4.3.1",
+            "autoprefixer": "^10.4.19",
+            "postcss": "^8.4.40",
+            "tailwindcss": "^3.4.7",
+            "typescript": "^5.5.3",
+            "vite": "^5.3.4"
+          },
+          "serverDependencies": {
+            "@google/genai": "^2.25.0",
+            "@supabase/supabase-js": "^2.109.0",
+            "bcryptjs": "^2.4.3",
+            "cors": "^2.8.5",
+            "dotenv": "^16.4.5",
+            "express": "^4.19.2",
+            "jsonwebtoken": "^9.0.2",
+            "mongoose": "^9.13.6",
+            "node-cron": "^4.6.0",
+            "nodemailer": "^10.2.1",
+            "playwright": "^1.64.1",
+            "resend": "^6.35.0",
+            "winston": "^3.19.0",
+            "ws": "^8.22.0",
+            "@types/bcryptjs": "^2.4.6",
+            "@types/cors": "^2.8.17",
+            "@types/express": "^4.17.21",
+            "@types/jsonwebtoken": "^9.0.6",
+            "@types/node": "^20.14.10",
+            "@types/node-cron": "^3.0.11",
+            "@types/nodemailer": "^8.0.2",
+            "@types/ws": "^8.18.2",
+            "tsx": "^4.16.2",
+            "typescript": "^5.5.3"
+          },
+          "envVarNames": [
+            "ADMIN_EMAIL",
+            "ADMIN_PASSWORD",
+            "APP_URL",
+            "CODE_EXECUTION_TIMEOUT_MS",
+            "GEMINI_API_KEY",
+            "GMAIL_APP_PASSWORD",
+            "GMAIL_USER",
+            "HACKATHON_CRON_SCHEDULE",
+            "JWT_SECRET",
+            "LOG_LEVEL",
+            "NODE_ENV",
+            "PORT",
+            "PYCODE_API_KEY",
+            "PYCODE_BASE_URL",
+            "RESEND_API_KEY",
+            "RESEND_FROM",
+            "SCRAPER_IDLE_TIMEOUT_MS",
+            "SCRAPER_MAX_ITEMS",
+            "SCRAPER_NAV_TIMEOUT_MS",
+            "SMTP_FROM",
+            "SMTP_HOST",
+            "SMTP_PASS",
+            "SMTP_PORT",
+            "SMTP_USER",
+            "SUPABASE_ANON_KEY",
+            "SUPABASE_SERVICE_ROLE_KEY",
+            "SUPABASE_URL",
+            "TEST_ADMIN_EMAIL",
+            "TEST_ADMIN_PASSWORD",
+            "VERCEL",
+            "VITE_API_BASE_URL",
+            "VITE_APP_URL",
+            "VITE_PYCODE_API_KEY",
+            "VITE_PYCODE_BASE_URL",
+            "VITE_SUPABASE_ANON_KEY",
+            "VITE_SUPABASE_URL"
+          ],
+          "deploymentConfig": [
+            "vercel.json",
+            "client/vercel.json"
+          ],
+          "stateManagement": [
+            "React Context"
+          ],
+          "styling": [
+            "Tailwind CSS (^3.4.7)",
+            "Framer Motion (^11.3.19)",
+            "Lucide Icons (^0.416.0)"
+          ]
+        },
+        "routes": [
+          {
+            "path": "/",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/features",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/pricing",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/about",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/login",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/mentor/login",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/college/login",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/admin/login",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/register",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/onboarding",
+            "component": "OnboardingPage",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/u/:username",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/python-hub",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/practice/python",
+            "component": "Route",
+            "authRequired": false,
+            "source": "static"
+          },
+          {
+            "path": "/dashboard",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/roadmap",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/missions",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/learn",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/learn/:track/:slug",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/practice",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/practice/:slug",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/debugging-lab",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/projects",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/projects/:slug",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/hackathons",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/hackathon",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/competitions",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/leaderboard",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/mentorship",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/weekly-review",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/profile",
+            "component": "Route",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/mentor",
+            "component": "Navigate (Redirect)",
+            "authRequired": true,
+            "source": "static"
+          },
+          {
+            "path": "/mentor/sessions",
+            "component": "MentorSessionsPage",
+            "authRequired": true,
+            "roles": [
+              "mentor",
+              "super_admin",
+              "admin"
+            ],
+            "source": "static"
+          },
+          {
+            "path": "/college",
+            "component": "CollegeDashboardPage",
+            "authRequired": true,
+            "roles": [
+              "college_admin",
+              "super_admin",
+              "admin"
+            ],
+            "source": "static"
+          },
+          {
+            "path": "/admin",
+            "component": "AdminDashboardPage",
+            "authRequired": true,
+            "roles": [
+              "super_admin",
+              "admin"
+            ],
+            "source": "static"
+          }
+        ],
+        "features": [
+          {
+            "name": "Admin",
+            "area": "admin",
+            "files": [
+              "client/src/pages/admin/AdminDashboardPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/mentors",
+              "POST /api/admin/mentors",
+              "PUT /api/admin/mentors/:id",
+              "DELETE /api/admin/mentors/:id",
+              "GET /api/admin/colleges",
+              "POST /api/admin/colleges",
+              "DELETE /api/admin/colleges/:id",
+              "GET /api/admin/problems",
+              "POST /api/admin/problems",
+              "PUT /api/admin/problems/:id",
+              "DELETE /api/admin/problems/:id",
+              "GET /api/admin/roadmaps"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/admin."
+          },
+          {
+            "name": "Auth",
+            "area": "auth",
+            "files": [
+              "client/src/pages/auth/LoginPage.tsx",
+              "client/src/pages/auth/RegisterPage.tsx"
+            ],
+            "apiEndpoints": [
+              "POST /api/auth/send-otp",
+              "POST /api/auth/verify-otp",
+              "POST /api/auth/confirm-signup",
+              "POST /api/auth/register",
+              "POST /api/auth/login",
+              "POST /api/auth/session-token",
+              "GET /api/auth/me"
+            ],
+            "description": "Discovered 2 page component(s) under client/src/pages/auth."
+          },
+          {
+            "name": "College",
+            "area": "college",
+            "files": [
+              "client/src/pages/college/CollegeDashboardPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/colleges",
+              "POST /api/admin/colleges",
+              "DELETE /api/admin/colleges/:id",
+              "GET /api/college/overview"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/college."
+          },
+          {
+            "name": "Dashboard",
+            "area": "dashboard",
+            "files": [
+              "client/src/pages/dashboard/StudentDashboard.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/dashboard"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/dashboard."
+          },
+          {
+            "name": "Hackathon",
+            "area": "hackathon",
+            "files": [
+              "client/src/pages/hackathon/HackathonModePage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/hackathons",
+              "POST /api/admin/hackathons/sync",
+              "DELETE /api/admin/hackathons/:id",
+              "GET /api/hackathons/categories",
+              "GET /api/hackathons/stats",
+              "POST /api/hackathons/sync",
+              "POST /api/hackathons/scrape/trigger",
+              "GET /api/hackathons",
+              "GET /api/hackathons/:id",
+              "GET /api/hackathon/leaderboard",
+              "GET /api/hackathon",
+              "POST /api/hackathon/ai-tool"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/hackathon."
+          },
+          {
+            "name": "Learn",
+            "area": "learn",
+            "files": [
+              "client/src/pages/learn/LearnCatalogPage.tsx",
+              "client/src/pages/learn/LessonDetailPage.tsx"
+            ],
+            "apiEndpoints": [],
+            "description": "Discovered 2 page component(s) under client/src/pages/learn."
+          },
+          {
+            "name": "Mentor",
+            "area": "mentor",
+            "files": [
+              "client/src/pages/mentor/MentorSessionsPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/mentors",
+              "POST /api/admin/mentors",
+              "PUT /api/admin/mentors/:id",
+              "DELETE /api/admin/mentors/:id",
+              "GET /api/mentors",
+              "POST /api/mentors/request",
+              "GET /api/mentors/my-requests",
+              "GET /api/mentors/mentor/sessions",
+              "PUT /api/mentors/sessions/:id",
+              "POST /api/mentors/sessions/:id/message",
+              "DELETE /api/mentors/sessions/:id",
+              "GET /api/mentors/mentor/profile"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/mentor."
+          },
+          {
+            "name": "Mentorship",
+            "area": "mentorship",
+            "files": [
+              "client/src/pages/mentorship/MentorshipPage.tsx"
+            ],
+            "apiEndpoints": [],
+            "description": "Discovered 1 page component(s) under client/src/pages/mentorship."
+          },
+          {
+            "name": "Mission",
+            "area": "mission",
+            "files": [
+              "client/src/pages/mission/DailyMissionPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/missions",
+              "POST /api/admin/missions",
+              "PUT /api/admin/missions/:id",
+              "DELETE /api/admin/missions/:id",
+              "GET /api/missions/today",
+              "POST /api/missions/:missionId/task/:taskId/toggle",
+              "POST /api/missions/:missionId/ship"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/mission."
+          },
+          {
+            "name": "Onboarding",
+            "area": "onboarding",
+            "files": [
+              "client/src/pages/onboarding/OnboardingPage.tsx"
+            ],
+            "apiEndpoints": [
+              "POST /api/onboarding/complete",
+              "POST /api/onboarding/not-sure-assessment"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/onboarding."
+          },
+          {
+            "name": "Practice",
+            "area": "practice",
+            "files": [
+              "client/src/pages/practice/DebuggingLabPage.tsx",
+              "client/src/pages/practice/ProblemListPage.tsx",
+              "client/src/pages/practice/ProblemWorkspacePage.tsx"
+            ],
+            "apiEndpoints": [],
+            "description": "Discovered 3 page component(s) under client/src/pages/practice."
+          },
+          {
+            "name": "Profile",
+            "area": "profile",
+            "files": [
+              "client/src/pages/profile/ProfilePage.tsx",
+              "client/src/pages/profile/PublicPortfolioPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/mentors/mentor/profile",
+              "PUT /api/mentors/mentor/profile",
+              "GET /api/profile",
+              "GET /api/profile/public/:username",
+              "PATCH /api/profile"
+            ],
+            "description": "Discovered 2 page component(s) under client/src/pages/profile."
+          },
+          {
+            "name": "Projects",
+            "area": "projects",
+            "files": [
+              "client/src/pages/projects/ProjectWorkspacePage.tsx",
+              "client/src/pages/projects/ProjectsCatalogPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/projects",
+              "GET /api/projects/:slug",
+              "POST /api/projects/:id/task-toggle",
+              "POST /api/projects/:id/submit-proof"
+            ],
+            "description": "Discovered 2 page component(s) under client/src/pages/projects."
+          },
+          {
+            "name": "Public",
+            "area": "public",
+            "files": [
+              "client/src/pages/public/AboutPage.tsx",
+              "client/src/pages/public/FeaturesPage.tsx",
+              "client/src/pages/public/HomePage.tsx",
+              "client/src/pages/public/PricingPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/profile/public/:username"
+            ],
+            "description": "Discovered 4 page component(s) under client/src/pages/public."
+          },
+          {
+            "name": "Pycode",
+            "area": "pycode",
+            "files": [
+              "client/src/pages/pycode/PythonHubPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/pycode/user-data",
+              "GET /api/pycode/questions",
+              "GET /api/pycode/codeathons",
+              "GET /api/pycode/codeathons/:id/leaderboard"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/pycode."
+          },
+          {
+            "name": "Roadmap",
+            "area": "roadmap",
+            "files": [
+              "client/src/pages/roadmap/RoadmapPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/admin/roadmaps",
+              "POST /api/admin/roadmaps",
+              "PUT /api/admin/roadmaps/:id",
+              "DELETE /api/admin/roadmaps/:id",
+              "GET /api/roadmap",
+              "POST /api/roadmap/generate",
+              "POST /api/roadmap/node/:nodeId/status"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/roadmap."
+          },
+          {
+            "name": "Weekly review",
+            "area": "weekly-review",
+            "files": [
+              "client/src/pages/weekly-review/WeeklyReviewPage.tsx"
+            ],
+            "apiEndpoints": [
+              "GET /api/weekly-review",
+              "POST /api/weekly-review/submit"
+            ],
+            "description": "Discovered 1 page component(s) under client/src/pages/weekly-review."
+          }
+        ],
+        "database": {
+          "sqlFiles": [
+            "supabase_onboarding_migration.sql",
+            "supabase_schema.sql",
+            "supabase_security_hardening_migration.sql"
+          ],
+          "tables": [
+            {
+              "name": "onboarding_records",
+              "rlsEnabled": true,
+              "policies": [],
+              "columns": [
+                "id",
+                "user_id",
+                "role",
+                "field_of_interest",
+                "current_level",
+                "available_time",
+                "desired_outcome",
+                "target_date",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 119,
+              "sourceFile": "supabase_onboarding_migration.sql"
+            },
+            {
+              "name": "mentors",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public read mentors",
+                  "command": "SELECT",
+                  "usingExpr": "true"
+                },
+                {
+                  "name": "Mentors can update own profile",
+                  "command": "UPDATE",
+                  "usingExpr": "auth.uid(",
+                  "checkExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "name",
+                "title",
+                "company",
+                "avatar",
+                "topics",
+                "experience_years",
+                "rating",
+                "bio",
+                "hourly_rate_inr",
+                "available_days",
+                "domain",
+                "created_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 144,
+              "sourceFile": "supabase_onboarding_migration.sql"
+            },
+            {
+              "name": "profiles",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can view own profile",
+                  "command": "SELECT",
+                  "usingExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can update own profile",
+                  "command": "UPDATE",
+                  "usingExpr": "auth.uid(",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can insert own profile",
+                  "command": "INSERT",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can view own profile",
+                  "command": "SELECT",
+                  "usingExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can update own profile",
+                  "command": "UPDATE",
+                  "usingExpr": "auth.uid(",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can insert own profile",
+                  "command": "INSERT",
+                  "checkExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "email",
+                "full_name",
+                "role",
+                "avatar_url",
+                "college_name",
+                "degree",
+                "year_of_study",
+                "target_goal",
+                "field_of_interest",
+                "verification_status",
+                "mentor_organization",
+                "mentor_experience_years",
+                "mentor_expertise",
+                "mentor_linkedin",
+                "is_onboarded",
+                "current_level",
+                "available_time",
+                "desired_outcome",
+                "deadline",
+                "github_username",
+                "portfolio_url",
+                "skills_completed",
+                "total_points",
+                "streak_days",
+                "created_at",
+                "updated_at"
+              ],
+              "foreignKeys": [
+                "id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 14,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "roadmaps",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own roadmaps",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "track_title",
+                "description",
+                "total_estimated_hours",
+                "progress_percentage",
+                "current_node_id",
+                "created_at",
+                "updated_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 87,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "roadmap_nodes",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own roadmap nodes",
+                  "command": "ALL",
+                  "usingExpr": "EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid(",
+                  "checkExpr": "EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid("
+                },
+                {
+                  "name": "Users can manage own roadmap nodes",
+                  "command": "ALL",
+                  "usingExpr": "EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid(",
+                  "checkExpr": "EXISTS (SELECT 1 FROM public.roadmaps r WHERE r.id = roadmap_nodes.roadmap_id AND r.user_id = auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "roadmap_id",
+                "node_key",
+                "title",
+                "subtitle",
+                "description",
+                "order_index",
+                "status",
+                "estimated_hours",
+                "skills",
+                "is_milestone",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "roadmap_id UUID REFERENCES public.roadmaps(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 99,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "daily_missions",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own missions",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "day_number",
+                "track_title",
+                "date_string",
+                "quote",
+                "is_fully_completed",
+                "completed_at",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 117,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "mission_tasks",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own mission tasks",
+                  "command": "ALL",
+                  "usingExpr": "EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid(",
+                  "checkExpr": "EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid("
+                },
+                {
+                  "name": "Users can manage own mission tasks",
+                  "command": "ALL",
+                  "usingExpr": "EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid(",
+                  "checkExpr": "EXISTS (SELECT 1 FROM public.daily_missions m WHERE m.id = mission_tasks.mission_id AND m.user_id = auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "mission_id",
+                "task_type",
+                "title",
+                "duration_minutes",
+                "description",
+                "action_url",
+                "is_completed",
+                "proof_commit",
+                "proof_url",
+                "completed_at",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "mission_id UUID REFERENCES public.daily_missions(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 129,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "lessons",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public read lessons",
+                  "command": "SELECT",
+                  "usingExpr": "true"
+                }
+              ],
+              "columns": [
+                "id",
+                "slug",
+                "title",
+                "category",
+                "difficulty",
+                "order_index",
+                "duration_minutes",
+                "markdown_content",
+                "key_takeaways",
+                "code_example",
+                "quiz",
+                "created_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 147,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "coding_problems",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public read problems",
+                  "command": "SELECT",
+                  "usingExpr": "true"
+                }
+              ],
+              "columns": [
+                "id",
+                "slug",
+                "title",
+                "difficulty",
+                "category",
+                "is_debugging_challenge",
+                "broken_bug_explanation",
+                "description_markdown",
+                "examples",
+                "starter_code",
+                "hints",
+                "test_cases",
+                "acceptance_rate",
+                "created_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 165,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "submissions",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own submissions",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "problem_id",
+                "code",
+                "language",
+                "status",
+                "passed_test_cases",
+                "total_test_cases",
+                "runtime_ms",
+                "test_results",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE",
+                "problem_id UUID REFERENCES public.coding_problems(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 183,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "projects",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public read projects",
+                  "command": "SELECT",
+                  "usingExpr": "true"
+                }
+              ],
+              "columns": [
+                "id",
+                "slug",
+                "title",
+                "description",
+                "category",
+                "difficulty",
+                "estimated_hours",
+                "tech_stack",
+                "requirements",
+                "milestones",
+                "created_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 200,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "student_projects",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own projects",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "project_id",
+                "status",
+                "progress_percentage",
+                "github_repo_url",
+                "deployment_url",
+                "demo_video_url",
+                "milestones_progress",
+                "submitted_at",
+                "mentor_feedback",
+                "created_at",
+                "updated_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE",
+                "project_id UUID REFERENCES public.projects(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 214,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "hackathons",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public catalog or owner hackathons read",
+                  "command": "SELECT",
+                  "usingExpr": "user_id IS NULL OR auth.uid(",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can manage own hackathons",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid(",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Public catalog or owner hackathons read",
+                  "command": "SELECT",
+                  "usingExpr": "user_id IS NULL OR auth.uid(",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Users can manage own hackathons",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid(",
+                  "checkExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "hackathon_name",
+                "target_event_date",
+                "problem_statement",
+                "selected_track",
+                "team_members",
+                "phases",
+                "ai_outputs",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 233,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "mentorship_requests",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Students and mentors view own requests",
+                  "command": "SELECT",
+                  "usingExpr": "auth.uid("
+                },
+                {
+                  "name": "Students can create own requests",
+                  "command": "INSERT",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Students and assigned mentors update requests",
+                  "command": "UPDATE",
+                  "usingExpr": "auth.uid("
+                },
+                {
+                  "name": "Students and mentors view own requests",
+                  "command": "SELECT",
+                  "usingExpr": "auth.uid("
+                },
+                {
+                  "name": "Students can create own requests",
+                  "command": "INSERT",
+                  "checkExpr": "auth.uid("
+                },
+                {
+                  "name": "Students and assigned mentors update requests",
+                  "command": "UPDATE",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "student_id",
+                "mentor_id",
+                "topic",
+                "context_type",
+                "message",
+                "student_note",
+                "preferred_slot",
+                "requested_date",
+                "status",
+                "meeting_link",
+                "notes_from_mentor",
+                "created_at",
+                "updated_at"
+              ],
+              "foreignKeys": [
+                "student_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE",
+                "mentor_id UUID REFERENCES public.mentors(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 271,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "weekly_reviews",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Users can manage own reviews",
+                  "command": "ALL",
+                  "usingExpr": "auth.uid("
+                }
+              ],
+              "columns": [
+                "id",
+                "user_id",
+                "week_number",
+                "year",
+                "planned_hours",
+                "completed_hours",
+                "completion_rate",
+                "skills_completed",
+                "problems_solved",
+                "obstacles_reflection",
+                "next_week_focus",
+                "created_at"
+              ],
+              "foreignKeys": [
+                "user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE"
+              ],
+              "lineNumber": 291,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "colleges",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Authenticated read colleges",
+                  "command": "SELECT",
+                  "usingExpr": "auth.role("
+                },
+                {
+                  "name": "Authenticated read colleges",
+                  "command": "SELECT",
+                  "usingExpr": "auth.role("
+                }
+              ],
+              "columns": [
+                "id",
+                "college_name",
+                "short_code",
+                "domain",
+                "total_enrolled",
+                "active_students",
+                "average_execution_rate",
+                "skill_distribution",
+                "created_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 309,
+              "sourceFile": "supabase_schema.sql"
+            },
+            {
+              "name": "pricing_plans",
+              "rlsEnabled": true,
+              "policies": [
+                {
+                  "name": "Public read pricing",
+                  "command": "SELECT",
+                  "usingExpr": "true"
+                }
+              ],
+              "columns": [
+                "id",
+                "name",
+                "price_monthly",
+                "price_annual",
+                "description",
+                "features",
+                "is_popular",
+                "updated_at"
+              ],
+              "foreignKeys": [],
+              "lineNumber": 324,
+              "sourceFile": "supabase_schema.sql"
+            }
+          ],
+          "functions": [
+            {
+              "name": "handle_new_user",
+              "securityDefiner": true,
+              "hasSearchPath": true,
+              "sourceFile": "supabase_onboarding_migration.sql",
+              "lineNumber": 37
+            },
+            {
+              "name": "handle_new_user",
+              "securityDefiner": true,
+              "hasSearchPath": true,
+              "sourceFile": "supabase_schema.sql",
+              "lineNumber": 46
+            },
+            {
+              "name": "handle_new_user",
+              "securityDefiner": true,
+              "hasSearchPath": true,
+              "sourceFile": "supabase_security_hardening_migration.sql",
+              "lineNumber": 8
+            }
+          ],
+          "edgeFunctions": []
+        },
+        "integrations": [
+          {
+            "name": "Supabase",
+            "type": "Database & Auth",
+            "evidenceFiles": [
+              "client/src/services/supabase.ts",
+              "server/src/config/supabase.ts",
+              "server/src/seed/seedSupabase.ts"
+            ],
+            "envVars": [
+              "SUPABASE_URL",
+              "VITE_SUPABASE_URL",
+              "SUPABASE_ANON_KEY",
+              "SUPABASE_SERVICE_ROLE_KEY"
+            ]
+          },
+          {
+            "name": "Google Gemini AI",
+            "type": "LLM / AI",
+            "evidenceFiles": [],
+            "envVars": [
+              "GEMINI_API_KEY"
+            ]
+          },
+          {
+            "name": "PyCode",
+            "type": "External Learning Hub",
+            "evidenceFiles": [
+              "client/src/components/pycode/ActivityHeatmap.tsx",
+              "client/src/components/pycode/CodeathonsHub.tsx",
+              "client/src/components/pycode/LeaderboardModal.tsx",
+              "client/src/components/pycode/PracticeQuestionsArena.tsx",
+              "client/src/components/pycode/PyCodeBrandBadge.tsx"
+            ],
+            "envVars": [
+              "PYCODE_BASE_URL",
+              "VITE_PYCODE_BASE_URL",
+              "PYCODE_API_KEY"
+            ]
+          },
+          {
+            "name": "Resend",
+            "type": "Transactional Email",
+            "evidenceFiles": [],
+            "envVars": [
+              "RESEND_API_KEY"
+            ]
+          },
+          {
+            "name": "Nodemailer",
+            "type": "SMTP Email",
+            "evidenceFiles": [],
+            "envVars": [
+              "SMTP_HOST",
+              "SMTP_USER"
+            ]
+          },
+          {
+            "name": "MongoDB / Mongoose (legacy)",
+            "type": "Database (check if unused)",
+            "evidenceFiles": [],
+            "envVars": []
+          },
+          {
+            "name": "Monaco Editor",
+            "type": "Code IDE Component",
+            "evidenceFiles": [],
+            "envVars": []
+          },
+          {
+            "name": "Vercel",
+            "type": "Deployment / Serverless",
+            "evidenceFiles": [],
+            "envVars": [
+              "VERCEL"
+            ]
+          }
+        ],
+        "apiEndpoints": [
+          {
+            "method": "GET",
+            "path": "/api/admin/mentors",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 114,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/mentors",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 232,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/mentors/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 351,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/mentors/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 569,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/colleges",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 623,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/colleges",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 684,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/colleges/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 777,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/problems",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 826,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/problems",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 891,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/problems/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 975,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/problems/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1032,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/roadmaps",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1067,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/roadmaps",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1164,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/roadmaps/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1221,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/roadmaps/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1281,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/missions",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1310,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/missions",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1457,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/missions/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1506,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/missions/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1553,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/pricing",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1580,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/pricing/:key",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1671,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1728,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/admin/users/:id/role",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1821,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/users",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 1974,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/users/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 2097,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/admin/hackathons",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 2154,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/hackathons/sync",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 2253,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/admin/hackathons/:id",
+            "file": "server/src/routes/adminRoutes.ts",
+            "line": 2267,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/send-otp",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 26,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/verify-otp",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 410,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/confirm-signup",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 413,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/register",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 419,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/login",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 593,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/session-token",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 717,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "file": "server/src/routes/authRoutes.ts",
+            "line": 782,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/code",
+            "file": "server/src/routes/codingRoutes.ts",
+            "line": 65,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/code/:slug",
+            "file": "server/src/routes/codingRoutes.ts",
+            "line": 135,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/code/run",
+            "file": "server/src/routes/codingRoutes.ts",
+            "line": 176,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/code/submit",
+            "file": "server/src/routes/codingRoutes.ts",
+            "line": 199,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/code/hint",
+            "file": "server/src/routes/codingRoutes.ts",
+            "line": 287,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/college/overview",
+            "file": "server/src/routes/collegeRoutes.ts",
+            "line": 11,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/dashboard",
+            "file": "server/src/routes/dashboardRoutes.ts",
+            "line": 14,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathons/categories",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 7,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathons/stats",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 10,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/hackathons/sync",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 13,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/hackathons/scrape/trigger",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 14,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathons",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 17,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathons/:id",
+            "file": "server/src/routes/hackathonAggregatorRoutes.ts",
+            "line": 20,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathon/leaderboard",
+            "file": "server/src/routes/hackathonRoutes.ts",
+            "line": 12,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/hackathon",
+            "file": "server/src/routes/hackathonRoutes.ts",
+            "line": 242,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/hackathon/ai-tool",
+            "file": "server/src/routes/hackathonRoutes.ts",
+            "line": 338,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/lessons",
+            "file": "server/src/routes/learningRoutes.ts",
+            "line": 12,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/lessons/:slug",
+            "file": "server/src/routes/learningRoutes.ts",
+            "line": 56,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/lessons/:slug/complete",
+            "file": "server/src/routes/learningRoutes.ts",
+            "line": 118,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/lessons/:slug/quiz",
+            "file": "server/src/routes/learningRoutes.ts",
+            "line": 159,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/mentors",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 25,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/mentors/request",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 115,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/mentors/my-requests",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 393,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/mentors/mentor/sessions",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 487,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/mentors/sessions/:id",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 683,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/mentors/sessions/:id/message",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 886,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/mentors/sessions/:id",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 1017,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/mentors/mentor/profile",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 1059,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "PUT",
+            "path": "/api/mentors/mentor/profile",
+            "file": "server/src/routes/mentorshipRoutes.ts",
+            "line": 1176,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/missions/today",
+            "file": "server/src/routes/missionRoutes.ts",
+            "line": 11,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/missions/:missionId/task/:taskId/toggle",
+            "file": "server/src/routes/missionRoutes.ts",
+            "line": 138,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/missions/:missionId/ship",
+            "file": "server/src/routes/missionRoutes.ts",
+            "line": 195,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/onboarding/complete",
+            "file": "server/src/routes/onboardingRoutes.ts",
+            "line": 15,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/onboarding/not-sure-assessment",
+            "file": "server/src/routes/onboardingRoutes.ts",
+            "line": 272,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/profile",
+            "file": "server/src/routes/profileRoutes.ts",
+            "line": 14,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/profile/public/:username",
+            "file": "server/src/routes/profileRoutes.ts",
+            "line": 113,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/profile",
+            "file": "server/src/routes/profileRoutes.ts",
+            "line": 218,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/projects",
+            "file": "server/src/routes/projectRoutes.ts",
+            "line": 11,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/projects/:slug",
+            "file": "server/src/routes/projectRoutes.ts",
+            "line": 38,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "POST",
+            "path": "/api/projects/:id/task-toggle",
+            "file": "server/src/routes/projectRoutes.ts",
+            "line": 61,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/projects/:id/submit-proof",
+            "file": "server/src/routes/projectRoutes.ts",
+            "line": 114,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/pycode/user-data",
+            "file": "server/src/routes/pycodeRoutes.ts",
+            "line": 141,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/pycode/questions",
+            "file": "server/src/routes/pycodeRoutes.ts",
+            "line": 154,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/pycode/codeathons",
+            "file": "server/src/routes/pycodeRoutes.ts",
+            "line": 217,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/pycode/codeathons/:id/leaderboard",
+            "file": "server/src/routes/pycodeRoutes.ts",
+            "line": 229,
+            "hasAuthMiddleware": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/roadmap",
+            "file": "server/src/routes/roadmapRoutes.ts",
+            "line": 13,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/roadmap/generate",
+            "file": "server/src/routes/roadmapRoutes.ts",
+            "line": 106,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/roadmap/node/:nodeId/status",
+            "file": "server/src/routes/roadmapRoutes.ts",
+            "line": 153,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/weekly-review",
+            "file": "server/src/routes/weeklyReviewRoutes.ts",
+            "line": 10,
+            "hasAuthMiddleware": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/weekly-review/submit",
+            "file": "server/src/routes/weeklyReviewRoutes.ts",
+            "line": 133,
+            "hasAuthMiddleware": true
+          }
+        ]
+      },
+      "finishedAt": "2026-12-23T10:01:56.561Z"
+    }
+  ],
+  "remediationBatches": []
+}
